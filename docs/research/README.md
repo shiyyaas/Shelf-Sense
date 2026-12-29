@@ -83,7 +83,7 @@ A local pass without a CI pass is not a pass (AGENTS.md).
 
 ## What the evidence supports today
 
-- CPU-only serving: 85 ms p50 / 94 ms p95 per 1,280×720 frame at 640 px, 357 MiB peak RSS on 4 vCPU (measured in CI).
+- CPU-only serving is viable: tens to a couple of hundred milliseconds per 1,280×720 frame at 640 px (85 ms and 179 ms p50 across two CI runs of the same commit), 357 MiB peak RSS, 4 vCPU. Order of magnitude, not a device specification.
 - The counting and slot contracts behave as specified under real wiring: no blocked frame produced a count, no clean frame was refused, and a refused frame is reported as coverage rather than as zero.
 - Choosing Apache-2.0 detectors and excluding Ultralytics, YOLOv12 and the GPL YOLO variants from a closed product (D05).
 - Treating SKU-110K and RPC as non-commercial research data only (D04).

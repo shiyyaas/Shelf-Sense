@@ -49,6 +49,7 @@ Raw files: [results.json](assets/benchmark-cpu/results.json), [summary.md](asset
 Three things follow, and one of them was a surprise:
 
 - A 640-px detector runs at **85 ms p50** on four CPU cores. The plan's provisional budget of p95 ≤ 5 s per shelf image has roughly 50× headroom, so CPU-only inference is viable for single-image analysis (Q06).
+- **Latency is not reproducible to two significant figures on a shared runner.** A second run of the same commit measured 178.8 ms p50 for the same 640-px model, 2.1× the first. Pipeline metrics were bit-identical across the two runs; only timing moved. Treat the latency numbers as an order of magnitude (tens to a couple of hundred milliseconds per frame), not as a device specification.
 - Model size barely moves memory: 20 MB vs 36 MB of weights costs about 86 MiB of peak RSS, and the whole process stays under 400 MiB.
 - **The classical baseline is the slowest component** (449 ms p50). Iterative connected-component labelling in numpy is not cheap. "Cheap fallback" assumptions are worth measuring rather than assuming.
 
@@ -98,7 +99,7 @@ This is the first end-to-end demonstration of the R05 contract: no frame that fa
 - Synthetic only. Real shelves add packaging texture, reflections, partial occlusion by shoppers, and packaging that looks nothing like a flat colour.
 - Twenty scenes is enough to validate machinery, not to estimate accuracy with useful confidence intervals. No confidence interval is reported because none would be meaningful at this sample size.
 - The colour baseline's high slot scores are an artefact of the renderer, not a method result.
-- Latency is measured on a shared cloud vCPU, not on the store device; the store PC may be slower or faster. The figure that transfers is the ~3× ratio between 416 px and 640 px.
+- Latency is measured on a shared cloud vCPU, not on the store device. Two runs of the same commit differed by 2.1× on p50, so the honest claim is "tens to a couple of hundred milliseconds per frame", plus the ~3× ratio between 416 px and 640 px. A device-specific figure needs the store hardware (Q02).
 - No fine-tuned detector exists yet, so nothing here tests whether a learned model can beat the 0.636 always-occupied baseline on real shelves.
 
 ## 7. Decision
@@ -119,6 +120,17 @@ This is the first end-to-end demonstration of the R05 contract: no frame that fa
 - E23 — YOLOX 0.1.1rc0 ONNX weights (Apache-2.0), checksums verified in CI.
 - Workflow: `.github/workflows/benchmark-cpu.yml`; harness: `benchmarks/run_cpu_benchmark.py`; charts: `benchmarks/make_charts.py`.
 - Conventions: 101-point AP, IoU 0.50→0.95, one-to-one greedy matching, score threshold 0.3.
+
+### 5.5 Reproducibility check across two runs
+
+| Metric | Run 52508252516 | Run 52509016006 | Verdict |
+|---|---|---|---|
+| Pipeline metrics (all detectors) | — | — | **bit-identical** |
+| yolox_s 640 p50 | 85.0 ms | 178.8 ms | 2.1× slower |
+| colour baseline p50 | 449.3 ms | 384.4 ms | 0.86× |
+| Peak RSS | 357 MiB | 357 MiB | identical |
+
+Deterministic seeds make the accuracy side reproducible; shared-runner contention makes the timing side noisy. Both facts are recorded because a latency figure quoted to three decimals would imply a precision the platform does not offer.
 
 ## 10. Reproducibility
 

@@ -69,7 +69,7 @@ Status values: `accepted`, `rejected`, `superseded`, `open`, `blocked`.
 - **Status:** accepted
 - **Owner:** R08 owner
 - **Date:** 2026-12-29
-- **Evidence:** [14-benchmarks.md](14-benchmarks.md) §5.1 — 85.0 ms p50 / 94.4 ms p95 at 640 px, 357 MiB peak RSS on 4 vCPU.
+- **Evidence:** [14-benchmarks.md](14-benchmarks.md) §5.1 and §5.5 — 85.0 ms p50 / 94.4 ms p95 at 640 px on one run, 178.8 ms p50 on a second run of the same commit, 357 MiB peak RSS on 4 vCPU. The order of magnitude is what the decision rests on.
 - **Why:** the provisional p95 ≤ 5 s per image budget has roughly 50× headroom, so a store PC can serve without a GPU.
 - **Scope:** single-image analysis. Video throughput and concurrent users are untested and remain open (Q06).
 
