@@ -55,7 +55,7 @@ finds nothing.
 
 ### 5.2 Detector in-domain (SKU-110K held-out shard, non-commercial)
 
-12 images, 1,769 annotated products:
+Local 4-vCPU run, 12 images, 1,769 annotated products:
 
 | Model | mAP50 | mAP50-95 | precision | recall | count ratio | p50 |
 |---|---|---|---|---|---|---|

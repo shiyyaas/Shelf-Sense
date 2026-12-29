@@ -83,8 +83,10 @@ was independently measured: DETR-R50 on SKU-110K.
 
 ### 5.2 Measured: in-domain it works, cross-store it does not
 
-Remote CI run, 4 vCPU, 12 images from the held-out SKU-110K test shard
-(non-commercial, evaluation only):
+Local 4-vCPU container run, 12 images from the held-out SKU-110K test shard
+(non-commercial, evaluation only). A matching remote run is dispatched through
+`pretrained-retail.yml` with `real_set=sku110k`; the numbers below are the local
+measurement and are labelled as such:
 
 | Metric | Value |
 |---|---|
