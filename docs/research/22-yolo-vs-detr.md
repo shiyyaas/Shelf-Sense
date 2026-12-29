@@ -461,6 +461,28 @@ Accessed 2026-12-29. Weights were downloaded and hashed; none are redistributed 
 | Seeds | none — inference only, deterministic per run |
 
 The numbers in Section 5 come from the local run recorded in `results.json`
-(2026-12-29T14:21:37Z). The same harness runs in CI, which re-verifies the checkpoint
-hashes and republishes artifacts; CI figures are reported separately from these and are
-not merged into the tables above.
+(2026-12-29T14:21:37Z).
+
+### 10.1 Independent remote reproduction
+
+The same harness ran on GitHub Actions (`yolo-vs-detr`, run 52541307349, 4 vCPU
+`ubuntu-latest`) and reproduced **every accuracy number and every chosen threshold
+exactly**:
+
+| Model | Threshold | mAP50 local | mAP50 remote | Recall local | Recall remote |
+|---|---|---|---|---|---|
+| yolo11n | 0.30 | 0.851 | 0.851 | 0.873 | 0.873 |
+| yolo11s | 0.30 | 0.873 | 0.873 | 0.898 | 0.898 |
+| detr | 0.70 | 0.867 | 0.867 | 0.910 | 0.910 |
+| yolos | 0.05 | 0.245 | 0.245 | 0.371 | 0.371 |
+| dfine | 0.05 | 0.653 | 0.653 | 0.730 | 0.730 |
+
+The annotation audit also matched to the decimal (42.9%, 41.1%, 9.7% of area labelled).
+Threshold selection therefore behaves deterministically across machines, which is what
+makes the validation-then-test split meaningful.
+
+Latency did not match, as expected: the remote runner is about 1.2× faster
+(yolo11s 151.3 vs 182.0 ms; detr 960.8 vs 1362.2 ms). The conclusion is unaffected
+because it rests on the ratio, which stays large on both machines — 6.4× remote,
+7.5× local. Absolute milliseconds from either machine should not be quoted for a
+customer's hardware.
