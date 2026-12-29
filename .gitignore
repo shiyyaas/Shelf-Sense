@@ -1,4 +1,14 @@
 # Agent working state, not repository content
 .openhands/
+
+# Python
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Research caches: model weights and generated scenes are re-creatable, not source
+.cache/
+*.onnx
+*.pth
+artifacts/
+data/synthetic/
