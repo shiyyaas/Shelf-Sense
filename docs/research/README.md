@@ -35,6 +35,8 @@ Entry point for ShelfSense research and the research prototype. The protocol liv
 | [20 — Feasibility results](20-feasibility-results.md) | complete | Pipeline, video merge, runtimes and model integration all measured; store accuracy still blocked on store data. |
 | [21 — Final recommendation](21-final-recommendation.md) | complete | The ten decision questions answered, with the conditions that gate the build. |
 
+| [22 — YOLO versus DETR](22-yolo-vs-detr-plan.md) | planned | Fair retail-trained checkpoint comparison, matched adaptation, SKU identity and CPU deployment tests; YOLO remains primary pending evidence. |
+
 ## Registers and records
 
 - [decisions.md](decisions.md) — D01–D18 with owners, plus open questions Q01–Q08.
