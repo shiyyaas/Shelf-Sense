@@ -89,6 +89,62 @@ Status values: `accepted`, `rejected`, `superseded`, `open`, `blocked`.
 - **Why:** it exists to execute and falsify the R05/R06 contracts. Building the API, database and dashboard now would lock in decisions that R07 and R11 have not tested.
 - **Consequence:** video clip semantics are specified but unimplemented; no dashboard claim may be made.
 
+### D12 — Capture contract: uploads now, cameras later
+- **Status:** accepted
+- **Owner:** repository owner
+- **Date:** 2026-12-29
+- **Evidence:** [17-camera-video-capture.md](17-camera-video-capture.md) §5.1, §5.6; CORE.md future scope.
+- **Why:** one library (OpenCV) covers uploads, devices and RTSP, so the capture boundary can be designed once. Live monitoring is future scope, so enabling it now would expand the product without approval.
+- **Consequence:** the product accepts images and video files, with an optional browser webcam for demonstrations. RTSP and ONVIF are designed for and disabled by default.
+
+### D13 — Video is sampled frames plus merged tracks
+- **Status:** accepted
+- **Owner:** repository owner
+- **Date:** 2026-12-29
+- **Evidence:** [17-camera-video-capture.md](17-camera-video-capture.md) §5.3; X05-VIDEO-DEDUP.
+- **Why:** summing per-frame counts inflated the truth by 1.6× to 10.7× in measurement; merging into tracks brought it within 10% at the right sampling rate.
+- **Consequence:** a product is counted once per track and a track must be seen at least twice. The sampling interval is a tuned parameter, recorded per run, never a constant.
+
+### D14 — Build the application, reuse the components
+- **Status:** accepted
+- **Owner:** repository owner
+- **Date:** 2026-12-29
+- **Evidence:** [18-existing-systems.md](18-existing-systems.md) §5.1–§5.4.
+- **Why:** every complete shelf-monitoring system is closed or AGPL, while the components around them are permissive. The remaining application layer is small and specific.
+- **Consequence:** no existing system is adopted. Label Studio, FiftyOne, Supervision, OpenCV, FastAPI and ONNX Runtime are the reuse surface; the catalogue, planogram, stock split, history, alerts and dashboard are ShelfSense's own work.
+
+### D15 — FastAPI, SQLite in WAL mode, server-rendered frontend
+- **Status:** accepted (revisitable)
+- **Owner:** repository owner
+- **Date:** 2026-12-29
+- **Evidence:** [19-stack-and-deployment.md](19-stack-and-deployment.md) §5.1–§5.2, §5.5.
+- **Why:** typed validation and generated OpenAPI for a small API; SQLite gives concurrent readers with one writer and a single file to back up; a server-rendered UI keeps one deployable unit.
+- **Consequence:** the pipeline stays framework-independent. PostgreSQL and a JavaScript framework are deferred to the point where multi-store or a richer UI is actually required.
+
+### D16 — ONNX Runtime by default, OpenVINO optional on x86
+- **Status:** accepted
+- **Owner:** repository owner
+- **Date:** 2026-12-29
+- **Evidence:** [19-stack-and-deployment.md](19-stack-and-deployment.md) §5.3; X07-RUNTIMES.
+- **Why:** the same graph ran 1.87× faster under OpenVINO (73.3 ms versus 136.8 ms p50), which is worth having but not worth making the only path.
+- **Consequence:** one runtime ships by default; the accelerator is a configuration flag. No GPU is required for inference.
+
+### D17 — Host locally or on one small VPS, with no managed services
+- **Status:** accepted
+- **Owner:** repository owner
+- **Date:** 2026-12-29
+- **Evidence:** [19-stack-and-deployment.md](19-stack-and-deployment.md) §5.7.
+- **Why:** the single-store product needs one process, one database file and object storage; store footage is sensitive, so an on-premises option must remain possible.
+- **Consequence:** moving between laptop, VPS and store server is a copy and a restart.
+
+### D18 — Fine-tune a retail-trained Apache-2.0 detector; do not ship a foreign model
+- **Status:** accepted
+- **Owner:** repository owner
+- **Date:** 2026-12-29
+- **Evidence:** [16-pretrained-retail-models.md](16-pretrained-retail-models.md) §5.2–§5.4; [20-feasibility-results.md](20-feasibility-results.md) §5.1–§5.2; X04, X06.
+- **Why:** the only licence-clean retail-trained detector scores mAP50 0.880 in-domain but returns 6.4× too many boxes on another retailer's shelves; zero-shot recall was 0.00–0.03; COCO weights detect nothing. So the weights are not transferable and no-training is not an option, while in-domain accuracy shows training from scratch is unnecessary.
+- **Consequence:** the baseline model is `is36e/detr-resnet-50-sku110k`, with `benjamintli/dfine-xl_sku110k` as the second candidate. Fine-tuning data comes from the owner's shelves or, failing that, the CC-BY-4.0 SKUs-on-shelves pack. No accuracy claim may be made for a retailer until the fine-tuned model is measured.
+
 ## Open questions
 
 | ID | Question | Owner | Needed by |
@@ -99,3 +155,5 @@ Status values: `accepted`, `rejected`, `superseded`, `open`, `blocked`.
 | Q04 | How many annotation hours per week are available, and is a second annotator available for the agreement subset? | repository owner | G2 |
 | Q05 | Is the dashboard going to be distributed to a retailer (triggering AGPL obligations) or kept internal? | repository owner | G4 |
 | Q06 | Is a CPU-only deployment acceptable if p95 latency exceeds 5 s, or is GPU hardware assumed? | repository owner | G4 |
+| Q07 | Should the first fine-tune use store imagery, or the CC-BY-4.0 SKUs-on-shelves pack as a stand-in? | repository owner | G4 |
+| Q08 | Is the name "ShelfSense" free to use, given an existing model family of the same name? | repository owner | G4 |

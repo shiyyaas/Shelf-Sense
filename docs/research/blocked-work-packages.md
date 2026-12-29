@@ -16,6 +16,11 @@ Status vocabulary: **blocked** (cannot start), **partial** (part done, measurabl
 | R09 dashboard | blocked | display vocabulary requirements | working pipeline on real bays and staff time | repository owner | G4 |
 | R10 deployment | partial | licence matrix, CPU viability measured, cost structure | target device, retention policy | repository owner | G4 |
 | R11 pilot | blocked | pre-registered pilot design | everything above | repository owner | G6 |
+| R16 pretrained models | complete (public data) | model matrix, independent in-domain and cross-store measurements, licence chain | nothing for the research; store fine-tuning needs store data or a decision to use the CC-BY-4.0 pack (Q07) | repository owner | G3 |
+| R17 capture and video | partial | capture contract, sampling and merge measured on a rendered pan | a physical camera, an NVR or an RTSP source to test acquisition | repository owner | G4 |
+| R18 existing systems | complete (public sources) | vendor and component comparison with verified licences | vendor trials and pricing (not needed for the decision) | repository owner | — |
+| R19 stack | complete | stack, runtime and hosting decisions with a measured runtime comparison | load test at expected volume | repository owner | G4 |
+| R20 feasibility | partial | model integration, video merge, runtimes and pipeline all measured on public data | store imagery to measure accuracy | store | G3 |
 
 ## R02 — Field requirements
 
@@ -74,3 +79,11 @@ Needs: G2–G5 cleared. Protocol is pre-registered in [11-pilot-validation.md](1
 - **Kaggle credentials** close R04's fine-tuning half and unlock the first real accuracy numbers.
 - A store committing access closes R02 and opens R05, R06, R07 and R09.
 - A planogram export closes R06's prerequisite but not the annotation work.
+
+## R16–R21 — what the second research round could not close
+
+- **R16 fine-tuning.** The research is complete: the model choice, the licence chain and the reason fine-tuning is needed are all evidenced (D18). What is missing is the fine-tune itself, and that needs either the owner's shelf imagery or an explicit decision to train on the CC-BY-4.0 SKUs-on-shelves pack (Q07). Until then, no accuracy figure may be attached to a retailer's shelves.
+- **R17 hardware.** No camera, NVR or RTSP source was available. Acquisition is documented from standards (ONVIF, RTSP) and libraries (OpenCV, FFmpeg) and the sampling/merging logic is measured on a rendered pan, but nothing was tested against a real device.
+- **R19 volume.** No load test was run. The single-writer SQLite claim rests on the documented WAL behaviour, not on a measurement at the expected upload rate.
+- **R20 store accuracy.** Everything except accuracy on the owner's shelves was measured. That is the same Track B blocker as R05, R06 and R11.
+- **Name check (Q08).** An existing model family is also called ShelfSense. Nothing about the research depends on it, but a public release does.

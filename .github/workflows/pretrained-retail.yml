@@ -82,3 +82,63 @@ jobs:
           path: artifacts/pretrained-retail
           if-no-files-found: warn
           retention-days: 30
+
+  video-poc:
+    name: Video sampling and merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Sweep sampling steps
+        run: |
+          for step in 80 160 320 640; do
+            python3 benchmarks/run_video_poc.py --step "$step" --out "artifacts/video-poc/step-$step"
+          done
+      - name: Summarise
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          print("| step px | frames | truth | naive sum | merged | error |")
+          print("|---|---|---|---|---|---|")
+          for path in sorted(pathlib.Path("artifacts/video-poc").glob("step-*/results.json")):
+              d = json.loads(path.read_text())
+              print(f"| {d['clip']['step_px']} | {d['clip']['frames']} | {d['truth_products_visible']} | "
+                    f"{d['naive_sum_of_frame_counts']} | {d['merged_count']} | {d['merged_relative_error']} |")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-poc-results
+          path: artifacts/video-poc
+          retention-days: 30
+
+  runtimes:
+    name: ONNX Runtime vs OpenVINO
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          pip install -r requirements.txt
+          pip install openvino
+      - name: Fetch YOLOX weights
+        run: |
+          set -euo pipefail
+          mkdir -p .cache
+          curl -sSL --retry 3 -o .cache/yolox_s.onnx \
+            https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx
+          echo "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063  .cache/yolox_s.onnx" | sha256sum -c -
+      - run: python3 benchmarks/run_runtime_comparison.py --out artifacts/runtime-comparison
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-comparison-results
+          path: artifacts/runtime-comparison
+          retention-days: 30

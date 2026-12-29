@@ -80,8 +80,16 @@ Each package must produce the linked study from [studies/_TEMPLATE.md](studies/_
 | R13 | Can a detector be trained reproducibly on free remote hardware, without buying capacity and without a local build, and can a run survive the provider's session limit? | [Training infrastructure](13-training-infrastructure.md), `training/kaggle/`, D08 | R03, R04 | A |
 | R14 | What do a licence-clean detector and the counting/slot contracts actually measure on real hardware and rendered scenes? | [Measured benchmarks](14-benchmarks.md), `benchmarks/`, `assets/benchmark-cpu/` | R03, R04, R13 | A |
 | R15 | Can the approved features be assembled into one runnable pipeline whose parts stay independent and whose honesty rules hold under real wiring? | [Prototype](15-prototype.md), `shelfsense/`, `tests/` | R05, R06, R14 | A |
+| R16 | Does a usable already-trained retail model exist — downloadable weights, permissive licence, accuracy that survives a different store — or must we fine-tune? | [Pretrained retail models](16-pretrained-retail-models.md), `benchmarks/run_pretrained_retail.py`, `.github/workflows/pretrained-retail.yml` | R03, R04, R13, R14 | A |
+| R17 | How are images and video acquired, sampled and merged so that one product is counted once, for uploads now and CCTV later? | [Camera and video capture](17-camera-video-capture.md), `shelfsense/video.py`, `benchmarks/run_video_poc.py` | R05, R14, R15 | A (B for hardware) |
+| R18 | Do complete shelf-monitoring products exist, and which parts can be reused legally instead of rebuilt? | [Existing systems](18-existing-systems.md) | R01, R04 | A |
+| R19 | Which frontend, backend, database, runtime and hosting arrangement is the simplest that satisfies CORE.md? | [Stack and deployment](19-stack-and-deployment.md), `benchmarks/run_runtime_comparison.py` | R08, R10, R14, R15 | A |
+| R20 | Do the pieces work together on real shelf images and on video, and what breaks? | [Feasibility results](20-feasibility-results.md) | R14, R15, R16, R17, R19 | A |
+| R21 | What is the final implementation-ready recommendation, and are we ready to build? | [Final recommendation](21-final-recommendation.md) | R16–R20 | A |
 
 R13–R15 were added during execution (revision 2.1): R00–R12 assumed a training route that did not exist, and the counting and slot contracts had no executable form to measure. They add no scope, only the means to test what was already approved.
+
+R16–R21 were added in revision 2.2. They exist because the brief asks the cheapest question first — can an existing model and existing components do the job — and because R08 and R10 left storage, framework and hosting undecided. They add no product scope: every recommendation is constrained by CORE.md, and live CCTV remains future scope (D12).
 
 The study links are created as research is completed; [README.md](README.md) is the authoritative index of what exists and [blocked-work-packages.md](blocked-work-packages.md) records the packages whose blocking input is missing. R01 must run before any reuse or architecture decision is made.
 
