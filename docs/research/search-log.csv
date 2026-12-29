@@ -9,3 +9,8 @@ date,study,source,query,results_returned,screened,excluded,included,exclusion_re
 2026-12-29,R04,GitHub API,detector framework licence check,10,10,0,10,,Licence field read from repository metadata
 2026-12-29,R04,arXiv,1904.00853,1,1,0,1,,Title and authors verified
 2026-12-29,R00,GitHub docs,GitHub-hosted runner GPU availability,1,1,0,1,,Used to state the training constraint precisely
+2026-12-29,R13,vendor docs,kaggle notebook gpu quota session limit,2,2,0,2,,"E19, E20; quota and session numbers taken from the vendor pages, not from tutorials"
+2026-12-29,R13,vendor FAQ,colab free tier resource limits,1,1,0,1,,E21; free tier publishes no quota and forbids driving the runtime outside the notebook UI
+2026-12-29,R13,vendor pricing,lightning ai free tier gpu,1,1,0,1,,"E22; free tier is CPU-only, so out of scope"
+2026-12-29,R04,GitHub API,newer detector licences yolov12 d-fine deim,3,3,1,2,"DEIM licence reported as NOASSERTION, so terms are unclear","E24 AGPL-3.0, E25 Apache-2.0, E26 unclear"
+2026-12-29,R14,GitHub releases,yolox onnx pretrained weights,2,2,0,2,,"E23; sha256 pinned in CI, raw-head output verified by unit test"

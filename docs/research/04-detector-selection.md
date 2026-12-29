@@ -54,6 +54,23 @@ A second licence trap sits underneath the first: weights inherit the licence of 
 - Dense shelves stress detection settings that single-object benchmarks never touch: `max_det` (a default cap of 300 is below the ~700 boxes a shelf can hold, and one repository measured validation recall falling from 0.886 to 0.620 when the cap was 100), NMS IoU (0.5 beat 0.6/0.7/0.8 in that same sweep), and input size (640 vs 1024 changed almost nothing in mAP but tripled latency). These are tuning dimensions to sweep on validation, not defaults to inherit.
 - Nothing in the published evidence covers SKU identity on shelves. A detection comparison alone cannot answer R04's second half; identity needs the two-stage test described in §5.3.
 
+### 5.2b Newer candidates, checked rather than assumed
+
+The shortlist was extended during execution because a 2024-only comparison ages badly:
+
+| Candidate | Licence | Status |
+|---|---|---|
+| YOLOv12 (E24) | AGPL-3.0 | excluded for the same copyleft reason as Ultralytics |
+| D-FINE (E25, ICLR 2025) | Apache-2.0 | added to the fine-tuned comparison round |
+| DEIM (E26, CVPR 2025) | NOASSERTION | excluded until the licence text is read |
+| RT-DETR, RF-DETR, YOLOX | Apache-2.0 | unchanged |
+
+The pattern is worth naming: **the newest YOLO variants keep arriving under AGPL**, so "wait for a better YOLO" is not a licensing strategy. Apache-2.0 alternatives are DETR-family and YOLOX, and that is where the comparison lives.
+
+### 5.2c What has actually been measured
+
+[14-benchmarks.md](14-benchmarks.md) now reports CPU latency and a domain-shift result for YOLOX at 416 and 640 px: **85.0 ms p50** at 640 px, and **zero accepted detections** on rendered shelf scenes with COCO weights. The zero is the important half: it says the comparison in §5.3 cannot be run on pretrained weights at all, only on fine-tuned ones.
+
 ### 5.3 Comparison design (ready to run, once unblocked)
 
 | Run | Model | Purpose |

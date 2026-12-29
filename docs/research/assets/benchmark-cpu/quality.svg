@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="292" viewBox="0 0 720 292" font-family="sans-serif" font-size="12">
+<rect width="720" height="292" fill="#ffffff"/>
+<text x="170" y="22" font-size="14" font-weight="bold">Slot accuracy (dark, higher better) vs count WAPE (light, lower better)</text>
+<text x="8" y="58" fill="#222">empty</text>
+<rect x="170" y="40" width="63.6" height="15" fill="#2b6cb0" rx="2"/>
+<text x="239.6" y="51" fill="#333">12.24 %</text>
+<rect x="170" y="58" width="520.0" height="15" fill="#90cdf4" rx="2"/>
+<text x="696.0" y="69" fill="#333">100 %</text>
+<text x="8" y="106" fill="#222">colour-blob-baseline</text>
+<rect x="170" y="88" width="449.2" height="15" fill="#2b6cb0" rx="2"/>
+<text x="625.2" y="99" fill="#333">86.39 %</text>
+<rect x="170" y="106" width="24.2" height="15" fill="#90cdf4" rx="2"/>
+<text x="200.2" y="117" fill="#333">4.65 %</text>
+<text x="8" y="154" fill="#222">yolox-onnx-416</text>
+<rect x="170" y="136" width="63.6" height="15" fill="#2b6cb0" rx="2"/>
+<text x="239.6" y="147" fill="#333">12.24 %</text>
+<rect x="170" y="154" width="520.0" height="15" fill="#90cdf4" rx="2"/>
+<text x="696.0" y="165" fill="#333">100 %</text>
+<text x="8" y="202" fill="#222">yolox-onnx-640</text>
+<rect x="170" y="184" width="63.6" height="15" fill="#2b6cb0" rx="2"/>
+<text x="239.6" y="195" fill="#333">12.24 %</text>
+<rect x="170" y="202" width="520.0" height="15" fill="#90cdf4" rx="2"/>
+<text x="696.0" y="213" fill="#333">100 %</text>
+<text x="170" y="276" fill="#666">dark = p50, light = p95; values copied from results.json</text>
+</svg>

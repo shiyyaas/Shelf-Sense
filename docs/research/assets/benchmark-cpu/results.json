@@ -1,0 +1,1822 @@
+{
+ "generated_at": "2026-12-29T11:12:52+00:00",
+ "data_source": "synthetic",
+ "data_note": "Rendered shelf scenes with exact ground truth. Not store imagery; results describe pipeline behaviour and domain shift, never retail performance.",
+ "protocol": {
+  "scenes": 20,
+  "repeats": 3,
+  "seed": 2026,
+  "scene_conditions": [
+   "plain",
+   "glare",
+   "blur",
+   "noise",
+   "dense"
+  ],
+  "score_threshold": 0.3,
+  "iou": "0.5 sweep to 0.95, 101-point AP",
+  "image_size": "1280x720"
+ },
+ "machine": {
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "processor": "unknown",
+  "cpu_count": 4,
+  "python": "3.12.16",
+  "numpy": "2.6.0"
+ },
+ "models": [
+  {
+   "file": "yolox_tiny.onnx",
+   "size_mb": 20.2,
+   "sha256": "427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7"
+  },
+  {
+   "file": "yolox_s.onnx",
+   "size_mb": 35.9,
+   "sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063"
+  }
+ ],
+ "detectors": {
+  "empty": {
+   "info": {
+    "name": "empty",
+    "version": "1",
+    "licence": "n/a (no model)",
+    "weights_origin": "none",
+    "input_size": 0,
+    "commercial_use": true,
+    "notes": [
+     "degenerate baseline"
+    ]
+   },
+   "latency": {
+    "n": 11,
+    "p50_ms": 0.0,
+    "p95_ms": 0.0,
+    "mean_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.0,
+    "cold_ms": 0.0,
+    "peak_rss_mb": 242.5
+   },
+   "detection": {
+    "mAP50": 0.0,
+    "mAP50_95": 0.0,
+    "precision_at_threshold": 0.0,
+    "recall_at_threshold": 0.0,
+    "micro_f1": 0.0,
+    "macro_f1": 0.0,
+    "ap_per_class_iou50": {
+     "sku-chips": 0.0,
+     "sku-cola": 0.0,
+     "sku-juice": 0.0,
+     "sku-mints": 0.0,
+     "sku-water": 0.0
+    },
+    "counts": {
+     "sku-chips": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 209
+     },
+     "sku-cola": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 151
+     },
+     "sku-juice": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 216
+     },
+     "sku-mints": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 205
+     },
+     "sku-water": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 240
+     }
+    },
+    "totals": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1021,
+     "images": 20
+    },
+    "conventions": {
+     "iou_sweep": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+     ],
+     "recall_points": 101,
+     "score_threshold": 0.3,
+     "matching": "greedy one-to-one, highest IoU"
+    }
+   },
+   "pipeline": {
+    "frame_states": {
+     "measured": 15,
+     "not_assessable": 5,
+     "total": 20
+    },
+    "coverage": {
+     "frames_assessable_in_truth": 19,
+     "frames_measured": 15,
+     "coverage": 0.7895,
+     "refused_degraded_frames": 4,
+     "false_refusals_on_clean_frames": 0,
+     "false_refusal_ids": []
+    },
+    "counting": {
+     "mae": 10.04,
+     "bias": -10.04,
+     "rmse": 11.3531,
+     "wape": 1.0,
+     "median_abs_error": 10.0,
+     "max_abs_error": 26.0,
+     "zero_truth_pairs": 0,
+     "zero_truth_mean_abs_error": 0.0,
+     "n_pairs": 75,
+     "per_sku_mae": {
+      "sku-chips": 9.8,
+      "sku-cola": 6.8667,
+      "sku-juice": 10.2667,
+      "sku-mints": 10.8,
+      "sku-water": 12.4667
+     }
+    },
+    "slots": {
+     "accuracy": 0.1224,
+     "macro_f1": 0.5229,
+     "per_state": {
+      "occupied": {
+       "support": 187,
+       "precision": null,
+       "recall": 0.0,
+       "f1": null
+      },
+      "low": {
+       "support": 36,
+       "precision": null,
+       "recall": 0.0,
+       "f1": null
+      },
+      "empty": {
+       "support": 24,
+       "precision": 0.0851,
+       "recall": 1.0,
+       "f1": 0.1569
+      },
+      "misplaced": {
+       "support": 32,
+       "precision": null,
+       "recall": 0.0,
+       "f1": null
+      },
+      "obstructed": {
+       "support": 15,
+       "precision": 1.0,
+       "recall": 0.8,
+       "f1": 0.8889
+      },
+      "not_assessable": {
+       "support": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      }
+     },
+     "n_slots": 294
+    },
+    "slot_baselines": {
+     "always_occupied": {
+      "accuracy": 0.6361,
+      "macro_f1": 0.7775,
+      "per_state": {
+       "occupied": {
+        "support": 187,
+        "precision": 0.6361,
+        "recall": 1.0,
+        "f1": 0.7775
+       },
+       "low": {
+        "support": 36,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 24,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "misplaced": {
+        "support": 32,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 15,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 294
+     },
+     "always_empty": {
+      "accuracy": 0.0816,
+      "macro_f1": 0.1509,
+      "per_state": {
+       "occupied": {
+        "support": 187,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 36,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 24,
+        "precision": 0.0816,
+        "recall": 1.0,
+        "f1": 0.1509
+       },
+       "misplaced": {
+        "support": 32,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 15,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 294
+     }
+    },
+    "empty_slots": {
+     "positive": "empty",
+     "tp": 24,
+     "fp": 258,
+     "fn": 0,
+     "precision": 0.0851,
+     "recall": 1.0,
+     "f1": 0.1569
+    },
+    "misplaced_slots": {
+     "positive": "misplaced",
+     "tp": 0,
+     "fp": 0,
+     "fn": 32,
+     "precision": NaN,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "slots_by_condition": {
+     "plain": {
+      "accuracy": 0.0972,
+      "macro_f1": 0.5423,
+      "per_state": {
+       "occupied": {
+        "support": 46,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 3,
+        "precision": 0.0441,
+        "recall": 1.0,
+        "f1": 0.0845
+       },
+       "misplaced": {
+        "support": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 72
+     },
+     "glare": {
+      "accuracy": 0.1111,
+      "macro_f1": 0.4841,
+      "per_state": {
+       "occupied": {
+        "support": 33,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 3,
+        "precision": 0.0588,
+        "recall": 1.0,
+        "f1": 0.1111
+       },
+       "misplaced": {
+        "support": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 54
+     },
+     "noise": {
+      "accuracy": 0.0694,
+      "macro_f1": 0.1299,
+      "per_state": {
+       "occupied": {
+        "support": 47,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 11,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 5,
+        "precision": 0.0694,
+        "recall": 1.0,
+        "f1": 0.1299
+       },
+       "misplaced": {
+        "support": 7,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 72
+     },
+     "dense": {
+      "accuracy": 0.1875,
+      "macro_f1": 0.625,
+      "per_state": {
+       "occupied": {
+        "support": 61,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 11,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 13,
+        "precision": 0.1429,
+        "recall": 1.0,
+        "f1": 0.25
+       },
+       "misplaced": {
+        "support": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 96
+     }
+    }
+   }
+  },
+  "colour-blob-baseline": {
+   "info": {
+    "name": "colour-blob-baseline",
+    "version": "1",
+    "licence": "project code (no third-party model)",
+    "weights_origin": "none (no pretrained weights)",
+    "input_size": 0,
+    "commercial_use": true,
+    "notes": [
+     "controlled baseline for pipeline validation",
+     "not a product detector"
+    ]
+   },
+   "latency": {
+    "n": 11,
+    "p50_ms": 449.27,
+    "p95_ms": 824.96,
+    "mean_ms": 498.79,
+    "min_ms": 328.38,
+    "max_ms": 825.78,
+    "cold_ms": 342.04,
+    "peak_rss_mb": 264.8
+   },
+   "detection": {
+    "mAP50": 0.6958,
+    "mAP50_95": 0.618,
+    "precision_at_threshold": 0.9342,
+    "recall_at_threshold": 0.7091,
+    "micro_f1": 0.8062,
+    "macro_f1": 0.8026,
+    "ap_per_class_iou50": {
+     "sku-chips": 0.6611,
+     "sku-cola": 0.6521,
+     "sku-juice": 0.6711,
+     "sku-mints": 0.7646,
+     "sku-water": 0.7304
+    },
+    "counts": {
+     "sku-chips": {
+      "tp": 138,
+      "fp": 10,
+      "fn": 71
+     },
+     "sku-cola": {
+      "tp": 99,
+      "fp": 7,
+      "fn": 52
+     },
+     "sku-juice": {
+      "tp": 146,
+      "fp": 15,
+      "fn": 70
+     },
+     "sku-mints": {
+      "tp": 158,
+      "fp": 8,
+      "fn": 47
+     },
+     "sku-water": {
+      "tp": 183,
+      "fp": 11,
+      "fn": 57
+     }
+    },
+    "totals": {
+     "tp": 724,
+     "fp": 51,
+     "fn": 297,
+     "images": 20
+    },
+    "conventions": {
+     "iou_sweep": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+     ],
+     "recall_points": 101,
+     "score_threshold": 0.3,
+     "matching": "greedy one-to-one, highest IoU"
+    }
+   },
+   "pipeline": {
+    "frame_states": {
+     "measured": 15,
+     "not_assessable": 5,
+     "total": 20
+    },
+    "coverage": {
+     "frames_assessable_in_truth": 19,
+     "frames_measured": 15,
+     "coverage": 0.7895,
+     "refused_degraded_frames": 4,
+     "false_refusals_on_clean_frames": 0,
+     "false_refusal_ids": []
+    },
+    "counting": {
+     "mae": 0.4667,
+     "bias": -0.4667,
+     "rmse": 1.4095,
+     "wape": 0.0465,
+     "median_abs_error": 0.0,
+     "max_abs_error": 6.0,
+     "zero_truth_pairs": 0,
+     "zero_truth_mean_abs_error": 0.0,
+     "n_pairs": 75,
+     "per_sku_mae": {
+      "sku-chips": 0.6667,
+      "sku-cola": 0.3333,
+      "sku-juice": 0.6,
+      "sku-mints": 0.3333,
+      "sku-water": 0.4
+     }
+    },
+    "slots": {
+     "accuracy": 0.8639,
+     "macro_f1": 0.7972,
+     "per_state": {
+      "occupied": {
+       "support": 187,
+       "precision": 0.8725,
+       "recall": 0.9519,
+       "f1": 0.9105
+      },
+      "low": {
+       "support": 36,
+       "precision": 0.5333,
+       "recall": 0.2222,
+       "f1": 0.3137
+      },
+      "empty": {
+       "support": 24,
+       "precision": 0.7742,
+       "recall": 1.0,
+       "f1": 0.8727
+      },
+      "misplaced": {
+       "support": 32,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "obstructed": {
+       "support": 15,
+       "precision": 1.0,
+       "recall": 0.8,
+       "f1": 0.8889
+      },
+      "not_assessable": {
+       "support": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      }
+     },
+     "n_slots": 294
+    },
+    "slot_baselines": {
+     "always_occupied": {
+      "accuracy": 0.6361,
+      "macro_f1": 0.7775,
+      "per_state": {
+       "occupied": {
+        "support": 187,
+        "precision": 0.6361,
+        "recall": 1.0,
+        "f1": 0.7775
+       },
+       "low": {
+        "support": 36,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 24,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "misplaced": {
+        "support": 32,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 15,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 294
+     },
+     "always_empty": {
+      "accuracy": 0.0816,
+      "macro_f1": 0.1509,
+      "per_state": {
+       "occupied": {
+        "support": 187,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 36,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 24,
+        "precision": 0.0816,
+        "recall": 1.0,
+        "f1": 0.1509
+       },
+       "misplaced": {
+        "support": 32,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 15,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 294
+     }
+    },
+    "empty_slots": {
+     "positive": "empty",
+     "tp": 24,
+     "fp": 7,
+     "fn": 0,
+     "precision": 0.7742,
+     "recall": 1.0,
+     "f1": 0.8727
+    },
+    "misplaced_slots": {
+     "positive": "misplaced",
+     "tp": 32,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "slots_by_condition": {
+     "plain": {
+      "accuracy": 0.9167,
+      "macro_f1": 0.9847,
+      "per_state": {
+       "occupied": {
+        "support": 46,
+        "precision": 0.8846,
+        "recall": 1.0,
+        "f1": 0.9388
+       },
+       "low": {
+        "support": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "misplaced": {
+        "support": 13,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "obstructed": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 72
+     },
+     "glare": {
+      "accuracy": 0.6852,
+      "macro_f1": 0.6604,
+      "per_state": {
+       "occupied": {
+        "support": 33,
+        "precision": 0.8276,
+        "recall": 0.7273,
+        "f1": 0.7742
+       },
+       "low": {
+        "support": 8,
+        "precision": 0.125,
+        "recall": 0.125,
+        "f1": 0.125
+       },
+       "empty": {
+        "support": 3,
+        "precision": 0.375,
+        "recall": 1.0,
+        "f1": 0.5455
+       },
+       "misplaced": {
+        "support": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "obstructed": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 54
+     },
+     "noise": {
+      "accuracy": 0.8472,
+      "macro_f1": 0.7634,
+      "per_state": {
+       "occupied": {
+        "support": 47,
+        "precision": 0.8393,
+        "recall": 1.0,
+        "f1": 0.9126
+       },
+       "low": {
+        "support": 11,
+        "precision": 1.0,
+        "recall": 0.1818,
+        "f1": 0.3077
+       },
+       "empty": {
+        "support": 5,
+        "precision": 0.7143,
+        "recall": 1.0,
+        "f1": 0.8333
+       },
+       "misplaced": {
+        "support": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "obstructed": {
+        "support": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 72
+     },
+     "dense": {
+      "accuracy": 0.9375,
+      "macro_f1": 0.9156,
+      "per_state": {
+       "occupied": {
+        "support": 61,
+        "precision": 0.9104,
+        "recall": 1.0,
+        "f1": 0.9531
+       },
+       "low": {
+        "support": 11,
+        "precision": 1.0,
+        "recall": 0.4545,
+        "f1": 0.625
+       },
+       "empty": {
+        "support": 13,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "misplaced": {
+        "support": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "obstructed": {
+        "support": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 96
+     }
+    }
+   }
+  },
+  "yolox-onnx-416": {
+   "info": {
+    "name": "yolox-onnx-416",
+    "version": "0.1.1rc0",
+    "licence": "Apache-2.0 (YOLOX code and released weights)",
+    "weights_origin": "COCO pretrained, Megvii YOLOX release 0.1.1rc0",
+    "input_size": 416,
+    "commercial_use": true,
+    "notes": [
+     "COCO classes; no retail SKU classes",
+     "not fine-tuned on shelf imagery",
+     "anchors=3549"
+    ]
+   },
+   "latency": {
+    "n": 11,
+    "p50_ms": 26.4,
+    "p95_ms": 31.0,
+    "mean_ms": 27.16,
+    "min_ms": 25.62,
+    "max_ms": 31.8,
+    "cold_ms": 27.48,
+    "peak_rss_mb": 271.1
+   },
+   "detection": {
+    "mAP50": 0.0,
+    "mAP50_95": 0.0,
+    "precision_at_threshold": 0.0,
+    "recall_at_threshold": 0.0,
+    "micro_f1": 0.0,
+    "macro_f1": 0.0,
+    "ap_per_class_iou50": {
+     "sku-chips": 0.0,
+     "sku-cola": 0.0,
+     "sku-juice": 0.0,
+     "sku-mints": 0.0,
+     "sku-water": 0.0
+    },
+    "counts": {
+     "sku-chips": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 209
+     },
+     "sku-cola": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 151
+     },
+     "sku-juice": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 216
+     },
+     "sku-mints": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 205
+     },
+     "sku-water": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 240
+     }
+    },
+    "totals": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1021,
+     "images": 20
+    },
+    "conventions": {
+     "iou_sweep": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+     ],
+     "recall_points": 101,
+     "score_threshold": 0.3,
+     "matching": "greedy one-to-one, highest IoU"
+    }
+   },
+   "pipeline": {
+    "frame_states": {
+     "measured": 15,
+     "not_assessable": 5,
+     "total": 20
+    },
+    "coverage": {
+     "frames_assessable_in_truth": 19,
+     "frames_measured": 15,
+     "coverage": 0.7895,
+     "refused_degraded_frames": 4,
+     "false_refusals_on_clean_frames": 0,
+     "false_refusal_ids": []
+    },
+    "counting": {
+     "mae": 10.04,
+     "bias": -10.04,
+     "rmse": 11.3531,
+     "wape": 1.0,
+     "median_abs_error": 10.0,
+     "max_abs_error": 26.0,
+     "zero_truth_pairs": 0,
+     "zero_truth_mean_abs_error": 0.0,
+     "n_pairs": 75,
+     "per_sku_mae": {
+      "sku-chips": 9.8,
+      "sku-cola": 6.8667,
+      "sku-juice": 10.2667,
+      "sku-mints": 10.8,
+      "sku-water": 12.4667
+     }
+    },
+    "slots": {
+     "accuracy": 0.1224,
+     "macro_f1": 0.5229,
+     "per_state": {
+      "occupied": {
+       "support": 187,
+       "precision": null,
+       "recall": 0.0,
+       "f1": null
+      },
+      "low": {
+       "support": 36,
+       "precision": null,
+       "recall": 0.0,
+       "f1": null
+      },
+      "empty": {
+       "support": 24,
+       "precision": 0.0851,
+       "recall": 1.0,
+       "f1": 0.1569
+      },
+      "misplaced": {
+       "support": 32,
+       "precision": null,
+       "recall": 0.0,
+       "f1": null
+      },
+      "obstructed": {
+       "support": 15,
+       "precision": 1.0,
+       "recall": 0.8,
+       "f1": 0.8889
+      },
+      "not_assessable": {
+       "support": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      }
+     },
+     "n_slots": 294
+    },
+    "slot_baselines": {
+     "always_occupied": {
+      "accuracy": 0.6361,
+      "macro_f1": 0.7775,
+      "per_state": {
+       "occupied": {
+        "support": 187,
+        "precision": 0.6361,
+        "recall": 1.0,
+        "f1": 0.7775
+       },
+       "low": {
+        "support": 36,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 24,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "misplaced": {
+        "support": 32,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 15,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 294
+     },
+     "always_empty": {
+      "accuracy": 0.0816,
+      "macro_f1": 0.1509,
+      "per_state": {
+       "occupied": {
+        "support": 187,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 36,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 24,
+        "precision": 0.0816,
+        "recall": 1.0,
+        "f1": 0.1509
+       },
+       "misplaced": {
+        "support": 32,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 15,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 294
+     }
+    },
+    "empty_slots": {
+     "positive": "empty",
+     "tp": 24,
+     "fp": 258,
+     "fn": 0,
+     "precision": 0.0851,
+     "recall": 1.0,
+     "f1": 0.1569
+    },
+    "misplaced_slots": {
+     "positive": "misplaced",
+     "tp": 0,
+     "fp": 0,
+     "fn": 32,
+     "precision": NaN,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "slots_by_condition": {
+     "plain": {
+      "accuracy": 0.0972,
+      "macro_f1": 0.5423,
+      "per_state": {
+       "occupied": {
+        "support": 46,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 3,
+        "precision": 0.0441,
+        "recall": 1.0,
+        "f1": 0.0845
+       },
+       "misplaced": {
+        "support": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 72
+     },
+     "glare": {
+      "accuracy": 0.1111,
+      "macro_f1": 0.4841,
+      "per_state": {
+       "occupied": {
+        "support": 33,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 3,
+        "precision": 0.0588,
+        "recall": 1.0,
+        "f1": 0.1111
+       },
+       "misplaced": {
+        "support": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 54
+     },
+     "noise": {
+      "accuracy": 0.0694,
+      "macro_f1": 0.1299,
+      "per_state": {
+       "occupied": {
+        "support": 47,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 11,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 5,
+        "precision": 0.0694,
+        "recall": 1.0,
+        "f1": 0.1299
+       },
+       "misplaced": {
+        "support": 7,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 72
+     },
+     "dense": {
+      "accuracy": 0.1875,
+      "macro_f1": 0.625,
+      "per_state": {
+       "occupied": {
+        "support": 61,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 11,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 13,
+        "precision": 0.1429,
+        "recall": 1.0,
+        "f1": 0.25
+       },
+       "misplaced": {
+        "support": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 96
+     }
+    }
+   }
+  },
+  "yolox-onnx-640": {
+   "info": {
+    "name": "yolox-onnx-640",
+    "version": "0.1.1rc0",
+    "licence": "Apache-2.0 (YOLOX code and released weights)",
+    "weights_origin": "COCO pretrained, Megvii YOLOX release 0.1.1rc0",
+    "input_size": 640,
+    "commercial_use": true,
+    "notes": [
+     "COCO classes; no retail SKU classes",
+     "not fine-tuned on shelf imagery",
+     "anchors=8400"
+    ]
+   },
+   "latency": {
+    "n": 11,
+    "p50_ms": 84.99,
+    "p95_ms": 94.43,
+    "mean_ms": 86.98,
+    "min_ms": 83.99,
+    "max_ms": 98.07,
+    "cold_ms": 96.37,
+    "peak_rss_mb": 357.1
+   },
+   "detection": {
+    "mAP50": 0.0,
+    "mAP50_95": 0.0,
+    "precision_at_threshold": 0.0,
+    "recall_at_threshold": 0.0,
+    "micro_f1": 0.0,
+    "macro_f1": 0.0,
+    "ap_per_class_iou50": {
+     "sku-chips": 0.0,
+     "sku-cola": 0.0,
+     "sku-juice": 0.0,
+     "sku-mints": 0.0,
+     "sku-water": 0.0
+    },
+    "counts": {
+     "sku-chips": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 209
+     },
+     "sku-cola": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 151
+     },
+     "sku-juice": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 216
+     },
+     "sku-mints": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 205
+     },
+     "sku-water": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 240
+     }
+    },
+    "totals": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1021,
+     "images": 20
+    },
+    "conventions": {
+     "iou_sweep": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+     ],
+     "recall_points": 101,
+     "score_threshold": 0.3,
+     "matching": "greedy one-to-one, highest IoU"
+    }
+   },
+   "pipeline": {
+    "frame_states": {
+     "measured": 15,
+     "not_assessable": 5,
+     "total": 20
+    },
+    "coverage": {
+     "frames_assessable_in_truth": 19,
+     "frames_measured": 15,
+     "coverage": 0.7895,
+     "refused_degraded_frames": 4,
+     "false_refusals_on_clean_frames": 0,
+     "false_refusal_ids": []
+    },
+    "counting": {
+     "mae": 10.04,
+     "bias": -10.04,
+     "rmse": 11.3531,
+     "wape": 1.0,
+     "median_abs_error": 10.0,
+     "max_abs_error": 26.0,
+     "zero_truth_pairs": 0,
+     "zero_truth_mean_abs_error": 0.0,
+     "n_pairs": 75,
+     "per_sku_mae": {
+      "sku-chips": 9.8,
+      "sku-cola": 6.8667,
+      "sku-juice": 10.2667,
+      "sku-mints": 10.8,
+      "sku-water": 12.4667
+     }
+    },
+    "slots": {
+     "accuracy": 0.1224,
+     "macro_f1": 0.5229,
+     "per_state": {
+      "occupied": {
+       "support": 187,
+       "precision": null,
+       "recall": 0.0,
+       "f1": null
+      },
+      "low": {
+       "support": 36,
+       "precision": null,
+       "recall": 0.0,
+       "f1": null
+      },
+      "empty": {
+       "support": 24,
+       "precision": 0.0851,
+       "recall": 1.0,
+       "f1": 0.1569
+      },
+      "misplaced": {
+       "support": 32,
+       "precision": null,
+       "recall": 0.0,
+       "f1": null
+      },
+      "obstructed": {
+       "support": 15,
+       "precision": 1.0,
+       "recall": 0.8,
+       "f1": 0.8889
+      },
+      "not_assessable": {
+       "support": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      }
+     },
+     "n_slots": 294
+    },
+    "slot_baselines": {
+     "always_occupied": {
+      "accuracy": 0.6361,
+      "macro_f1": 0.7775,
+      "per_state": {
+       "occupied": {
+        "support": 187,
+        "precision": 0.6361,
+        "recall": 1.0,
+        "f1": 0.7775
+       },
+       "low": {
+        "support": 36,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 24,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "misplaced": {
+        "support": 32,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 15,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 294
+     },
+     "always_empty": {
+      "accuracy": 0.0816,
+      "macro_f1": 0.1509,
+      "per_state": {
+       "occupied": {
+        "support": 187,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 36,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 24,
+        "precision": 0.0816,
+        "recall": 1.0,
+        "f1": 0.1509
+       },
+       "misplaced": {
+        "support": 32,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 15,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 294
+     }
+    },
+    "empty_slots": {
+     "positive": "empty",
+     "tp": 24,
+     "fp": 258,
+     "fn": 0,
+     "precision": 0.0851,
+     "recall": 1.0,
+     "f1": 0.1569
+    },
+    "misplaced_slots": {
+     "positive": "misplaced",
+     "tp": 0,
+     "fp": 0,
+     "fn": 32,
+     "precision": NaN,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "slots_by_condition": {
+     "plain": {
+      "accuracy": 0.0972,
+      "macro_f1": 0.5423,
+      "per_state": {
+       "occupied": {
+        "support": 46,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 3,
+        "precision": 0.0441,
+        "recall": 1.0,
+        "f1": 0.0845
+       },
+       "misplaced": {
+        "support": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 72
+     },
+     "glare": {
+      "accuracy": 0.1111,
+      "macro_f1": 0.4841,
+      "per_state": {
+       "occupied": {
+        "support": 33,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 3,
+        "precision": 0.0588,
+        "recall": 1.0,
+        "f1": 0.1111
+       },
+       "misplaced": {
+        "support": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 54
+     },
+     "noise": {
+      "accuracy": 0.0694,
+      "macro_f1": 0.1299,
+      "per_state": {
+       "occupied": {
+        "support": 47,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 11,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 5,
+        "precision": 0.0694,
+        "recall": 1.0,
+        "f1": 0.1299
+       },
+       "misplaced": {
+        "support": 7,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 72
+     },
+     "dense": {
+      "accuracy": 0.1875,
+      "macro_f1": 0.625,
+      "per_state": {
+       "occupied": {
+        "support": 61,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "low": {
+        "support": 11,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "empty": {
+        "support": 13,
+        "precision": 0.1429,
+        "recall": 1.0,
+        "f1": 0.25
+       },
+       "misplaced": {
+        "support": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+       },
+       "obstructed": {
+        "support": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+       },
+       "not_assessable": {
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+       }
+      },
+      "n_slots": 96
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,68 @@
+name: benchmark-cpu
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "shelfsense/**"
+      - "benchmarks/**"
+      - "requirements.txt"
+      - ".github/workflows/benchmark-cpu.yml"
+  pull_request:
+    paths:
+      - "shelfsense/**"
+      - "benchmarks/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: CPU inference and pipeline benchmark (synthetic)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch YOLOX weights and verify checksums
+        run: |
+          set -euo pipefail
+          mkdir -p .cache
+          curl -sSL --retry 3 -o .cache/yolox_tiny.onnx \
+            https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx
+          curl -sSL --retry 3 -o .cache/yolox_s.onnx \
+            https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx
+          echo "427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7  .cache/yolox_tiny.onnx" | sha256sum -c -
+          echo "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063  .cache/yolox_s.onnx" | sha256sum -c -
+
+      - name: Run benchmark
+        run: |
+          python3 benchmarks/run_cpu_benchmark.py \
+            --scenes 20 --repeats 3 --out artifacts/benchmark-cpu
+
+      - name: Publish summary to the job page
+        if: always()
+        run: |
+          if [ -f artifacts/benchmark-cpu/summary.md ]; then
+            cat artifacts/benchmark-cpu/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "benchmark produced no summary" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-cpu-results
+          path: artifacts/benchmark-cpu
+          if-no-files-found: warn
+          retention-days: 30

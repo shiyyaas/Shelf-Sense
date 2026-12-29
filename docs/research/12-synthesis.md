@@ -1,6 +1,6 @@
 # R12 — Synthesis
 
-**Status:** partial (Track A synthesised; Track B blocked)
+**Status:** partial (Track A synthesised and now measured; Track B blocked)
 **Date:** 2026-12-29
 **Work package:** R12
 **Track:** A and B
@@ -27,13 +27,13 @@ No new searching. Every claim below traces to a study and, through it, to an `ev
 | [01-existing-solutions.md](01-existing-solutions.md) | complete | no reusable code in the field; requirements adopted from E02's design |
 | [02-field-requirements.md](02-field-requirements.md) | blocked | nothing yet; capture protocol ready |
 | [03-datasets.md](03-datasets.md) | partial | SKU-110K research-only; store capture is a hard prerequisite |
-| [04-detector-selection.md](04-detector-selection.md) | partial | Apache-2.0 default family; benchmark blocked |
-| [05-counting.md](05-counting.md) | protocol | counting and video snapshot contract |
-| [06-shelf-arrangement.md](06-shelf-arrangement.md) | protocol | slot truth from planograms; staged gap targets |
+| [04-detector-selection.md](04-detector-selection.md) | partial | Apache-2.0 default family; CPU latency and domain shift measured; fine-tuning blocked on credentials |
+| [05-counting.md](05-counting.md) | partial | counting contract implemented and validated on synthetic scenes; video snapshot not implemented |
+| [06-shelf-arrangement.md](06-shelf-arrangement.md) | partial | slot truth from planograms; six states implemented; no real-bay measurement |
 | [07-robustness.md](07-robustness.md) | blocked | pre-registered condition grid |
-| [08-architecture.md](08-architecture.md) | partial | constraints only; no ADR |
+| [08-architecture.md](08-architecture.md) | partial | ADR-001 accepted (ONNX CPU runtime, observation contract); storage deferred |
 | [09-dashboard-operations.md](09-dashboard-operations.md) | blocked | vocabulary requirements |
-| [10-deployment.md](10-deployment.md) | partial | licence matrix as deployment gate; training blocked |
+| [10-deployment.md](10-deployment.md) | partial | licence matrix as deployment gate; training path settled; CPU serving measured |
 | [11-pilot-validation.md](11-pilot-validation.md) | blocked | pre-registered pilot design |
 
 ## 5. Results
@@ -79,6 +79,16 @@ Ordered by dependency, not by appeal:
 - That ShelfSense detects out-of-stocks, misplaced products or stock levels in any store. No store has been measured.
 - Any mAP, count error or slot F1 as a ShelfSense result. The only numbers in these studies belong to other people's repositories and are labelled as such.
 - That the public-data prototype works on retail SKUs. SKU identity on shelves is untested and public data cannot test it (R03 §5.1).
+
+### 5.5 What changed once code and measurement existed
+
+Three assumptions did not survive contact with a running system:
+
+1. **"A pretrained detector gives us a baseline."** It does not. COCO weights returned zero detections on shelf scenes (mAP50 0.0). The baseline that matters is the constant always-occupied policy at 0.636 slot accuracy, which is now printed next to every slot metric.
+2. **"CPU inference will be the bottleneck."** It is not: 85 ms p50 at 640 px, 357 MiB. The slowest component measured is the classical colour baseline at 449 ms, which quietly kills the "cheap non-ML fallback" idea.
+3. **"Refusing to assess is the safe option."** Only if refusal is scored separately. The first version of the harness scored a refusal as a zero count, which would have rewarded a system for refusing everything; that is now fixed by reporting coverage (D10).
+
+What has *not* changed: nothing measured here says anything about real shelves. The measured claims are about latency, about transfer failure, and about whether the contracts behave as specified.
 
 ## 6. Limitations
 
