@@ -1,6 +1,6 @@
 # R08 — System architecture
 
-**Status:** partial (framing only; no decision)
+**Status:** partial — ADR-001 accepted for the pilot; storage and dashboard deferred
 **Date:** 2026-12-29
 **Work package:** R08
 **Track:** A for framing, B for confirmation
@@ -36,6 +36,24 @@ Constraints the architecture must satisfy, derived from the studies rather than 
 3. **Refusal as a valid response.** The API must be able to answer "not assessable" with a reason, not just with data. This is what prevents a blocked view from becoming a zero count.
 4. **Model and licence provenance per observation.** Because detector licences differ (D05), the stored observation records which model produced it, so a licence-incompatible model can be identified and removed later.
 5. **No retailer data in public artifacts.** Uploads stay in restricted storage; logs carry ids, not images.
+
+### 5.1 ADR-001 — inference runtime and observation contract (accepted)
+
+**Context.** R14 measured a licence-clean detector on CPU and R15 produced a working pipeline. That is the first evidence this study has had.
+
+**Decision.**
+
+| Component | Choice | Why |
+|---|---|---|
+| Inference runtime | ONNX Runtime, CPU | 85 ms p50 at 640 px on 4 vCPU with no GPU; Apache/MIT-licensed runtime; the same artefact runs in CI and on a store PC |
+| Model artefact | pinned `.onnx` with a recorded SHA-256 | the licence and the exact weights travel with the observation |
+| Observation unit | JSON document (`shelfsense.observation.v1`) | carries model licence, planogram version, frame metrics, three counting states and six slot states |
+| Analysis layer | pure Python + numpy, no framework | keeps counting and slot logic testable without a model, which is what let R14 separate pipeline behaviour from detection quality |
+| Transport | none yet | PLAN §11 forbids building the API before R07 and R11 have tested the contracts |
+
+**Alternatives rejected.** PyTorch at serving time (heavier, and the GPU is only needed for training); a bare per-SKU count table (cannot express `stale` or provenance, D10); a job queue (nothing to queue: one image takes 85 ms).
+
+**Consequences.** The pilot needs no GPU. If throughput later demands batching, ONNX Runtime supports it without changing the contract. Storage and dashboard remain undecided, deliberately: both depend on R09's workflow test and on Q02.
 
 Framing left open, to be settled after R04: FastAPI vs another Python service; SQLite vs PostgreSQL; single-process inference vs a job queue; local deployment vs hosted. E02's SQLite choice suits a single store and fails multi-store, which is out of scope but worth knowing before choosing.
 

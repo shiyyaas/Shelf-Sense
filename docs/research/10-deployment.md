@@ -39,7 +39,11 @@ A ShelfSense deployment that ships to a retailer is legally constructible **only
 
 ### 5.2 Training and build envelope
 
-AGENTS.md requires official builds, research builds and releases to run remotely through GitHub Actions. GitHub-hosted standard runners have no GPU; GPU-capable larger runners require a paid Team or Enterprise plan, and self-hosted runners need owner-provided hardware. The consequence is concrete: **training is currently not runnable at all**, because the only compliant remote path requires a decision the owner has not yet made (D03). Recording this as a blocker is the correct outcome; quietly training on a laptop would violate AGENTS.md.
+AGENTS.md requires official builds, research builds and releases to run remotely through GitHub Actions. GitHub-hosted standard runners have no GPU; GPU-capable larger runners require a paid Team or Enterprise plan, and self-hosted runners need owner-provided hardware.
+
+That question is now answered: **training runs on Kaggle** (D08), which provides 30 GPU hours per week, a documented 12-hour session cap, and terms that permit programmatic execution ([13-training-infrastructure.md](13-training-infrastructure.md)). Serving needs no GPU at all — 85 ms p50 at 640 px on four CPU cores (D09).
+
+What remains blocked is narrower and cheaper to fix than the original blocker: the workflow needs `KAGGLE_USERNAME` and `KAGGLE_KEY` owned by the repository owner, plus a dataset upload. Until then no fine-tuning run may be reported.
 
 ### 5.3 Cost lines to fill
 
@@ -47,8 +51,8 @@ AGENTS.md requires official builds, research builds and releases to run remotely
 |---|---|---|
 | Capture device | existing phone vs fixed camera | unknown, needs Q02 |
 | Annotation | hours per image × four label types × images (R03 §5.4) | unknown, needs Q04 |
-| Training compute | GPU runner minutes or external service | blocked by D03 |
-| Serving hardware | store PC CPU vs GPU | unknown, needs Q02 and Q06 |
+| Training compute | Kaggle free tier, 30 GPU h/week | **zero cash cost**; blocked on owner credentials (D08) |
+| Serving hardware | store PC CPU, no GPU | **measured viable**: 85 ms p50, 357 MiB (D09); Q06 narrowed to video throughput |
 | Storage | images retained per bay per week × retention period | unknown, policy decision |
 | Licences | Apache-2.0 branch costs nothing; Ultralytics commercial licence is the avoided cost | resolved for Apache-2.0 |
 
@@ -69,7 +73,7 @@ AGENTS.md requires official builds, research builds and releases to run remotely
 ## 7. Decision
 
 - The **licence matrix is accepted as the deployment gate**: Apache-2.0 code plus store-captured data is the only combination cleared for a retailer.
-- Training remains blocked under D03 until the owner chooses a remote GPU path.
+- Training path is settled (D08); only credentials are outstanding. Serving is CPU-only (D09).
 - No release is published without an owner request, per AGENTS.md.
 
 ## 8. Remaining questions

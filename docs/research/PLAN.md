@@ -77,6 +77,11 @@ Each package must produce the linked study from [studies/_TEMPLATE.md](studies/_
 | R10 | Can the system be deployed, maintained and operated affordably, securely and reproducibly under real-store conditions? | [Deployment and governance](10-deployment.md), cost estimate, license matrix and runbook | R02, R03, R04, R08 | B |
 | R11 | Does an end-to-end supervised pilot meet the agreed acceptance criteria compared with manual shelf inspection? | [Pilot validation](11-pilot-validation.md), results and go/no-go report | R05–R10 | B |
 | R12 | What implementation decisions are justified by the evidence? | [Final synthesis](12-synthesis.md), traceability, backlog and remaining risks | R01–R11 or the documented blocker set | A and B |
+| R13 | Can a detector be trained reproducibly on free remote hardware, without buying capacity and without a local build, and can a run survive the provider's session limit? | [Training infrastructure](13-training-infrastructure.md), `training/kaggle/`, D08 | R03, R04 | A |
+| R14 | What do a licence-clean detector and the counting/slot contracts actually measure on real hardware and rendered scenes? | [Measured benchmarks](14-benchmarks.md), `benchmarks/`, `assets/benchmark-cpu/` | R03, R04, R13 | A |
+| R15 | Can the approved features be assembled into one runnable pipeline whose parts stay independent and whose honesty rules hold under real wiring? | [Prototype](15-prototype.md), `shelfsense/`, `tests/` | R05, R06, R14 | A |
+
+R13–R15 were added during execution (revision 2.1): R00–R12 assumed a training route that did not exist, and the counting and slot contracts had no executable form to measure. They add no scope, only the means to test what was already approved.
 
 The study links are created as research is completed; [README.md](README.md) is the authoritative index of what exists and [blocked-work-packages.md](blocked-work-packages.md) records the packages whose blocking input is missing. R01 must run before any reuse or architecture decision is made.
 

@@ -188,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         "experiment_id": experiment_id,
         "study": args.study,
         "question": args.question,
-        "status": "completed" if code == 0 else "failed",
+        "status": "complete" if code == 0 else "failed",
         "dataset": "store-capture" if "store" in str(data_dir) else "synthetic-or-public",
         "dataset_version": config_hash(summary),
         "split": f"train={summary['train_images']} val={summary['val_images']}",
@@ -205,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
         "limitations": "single seed; GPU tier not guaranteed; synthetic or public data only",
         "date": datetime.now(timezone.utc).date().isoformat(),
     })
-    print(json.dumps({"experiment_id": experiment_id, "status": "completed" if code == 0 else "failed",
+    print(json.dumps({"experiment_id": experiment_id, "status": "complete" if code == 0 else "failed",
                       "metrics": metrics, "dataset": summary}, indent=1))
     return 0 if code == 0 else 1
 
