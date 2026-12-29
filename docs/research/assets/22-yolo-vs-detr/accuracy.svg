@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="sans-serif" font-size="12">
+<rect width="720" height="340" fill="#ffffff"/>
+<text x="170" y="22" font-size="14" font-weight="bold">Detection accuracy on held-out SKU-110K (higher is better)</text>
+<text x="8" y="58" fill="#222">yolo11s</text>
+<rect x="170" y="40" width="454.0" height="15" fill="#2b6cb0" rx="2"/>
+<text x="630.0" y="51" fill="#333">0.873 </text>
+<rect x="170" y="58" width="295.9" height="15" fill="#90cdf4" rx="2"/>
+<text x="471.9" y="69" fill="#333">0.569 </text>
+<text x="8" y="106" fill="#222">detr</text>
+<rect x="170" y="88" width="450.8" height="15" fill="#2b6cb0" rx="2"/>
+<text x="626.8" y="99" fill="#333">0.867 </text>
+<rect x="170" y="106" width="250.1" height="15" fill="#90cdf4" rx="2"/>
+<text x="426.1" y="117" fill="#333">0.481 </text>
+<text x="8" y="154" fill="#222">yolo11n</text>
+<rect x="170" y="136" width="442.5" height="15" fill="#2b6cb0" rx="2"/>
+<text x="618.5" y="147" fill="#333">0.851 </text>
+<rect x="170" y="154" width="281.8" height="15" fill="#90cdf4" rx="2"/>
+<text x="457.8" y="165" fill="#333">0.542 </text>
+<text x="8" y="202" fill="#222">dfine</text>
+<rect x="170" y="184" width="339.6" height="15" fill="#2b6cb0" rx="2"/>
+<text x="515.6" y="195" fill="#333">0.653 </text>
+<rect x="170" y="202" width="210.6" height="15" fill="#90cdf4" rx="2"/>
+<text x="386.6" y="213" fill="#333">0.405 </text>
+<text x="8" y="250" fill="#222">yolos</text>
+<rect x="170" y="232" width="127.4" height="15" fill="#2b6cb0" rx="2"/>
+<text x="303.4" y="243" fill="#333">0.245 </text>
+<rect x="170" y="250" width="37.4" height="15" fill="#90cdf4" rx="2"/>
+<text x="213.4" y="261" fill="#333">0.072 </text>
+<text x="170" y="324" fill="#666">dark = p50, light = p95; values copied from results.json</text>
+</svg>

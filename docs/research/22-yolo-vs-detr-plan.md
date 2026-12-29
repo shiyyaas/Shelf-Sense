@@ -1,6 +1,6 @@
 # R22 — YOLO versus DETR: retail detector selection protocol
 
-**Status:** planned; preliminary discovery only. No comparative experiment has completed.  
+**Status:** executed — results in [22-yolo-vs-detr.md](22-yolo-vs-detr.md). Track A and Track C completed; Track B (matched fine-tuning) remains blocked on GPU access. This file is kept as the pre-registration so the criteria can be checked against the outcome.  
 **Date:** 2026-12-29  
 **Scope:** [CORE.md](../../CORE.md) and [PLAN.md](PLAN.md)  
 **Related studies:** [R04](04-detector-selection.md), [R13](13-training-infrastructure.md), [R16](16-pretrained-retail-models.md), [R20](20-feasibility-results.md), [R21](21-final-recommendation.md)  

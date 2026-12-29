@@ -86,6 +86,7 @@ Each package must produce the linked study from [studies/_TEMPLATE.md](studies/_
 | R19 | Which frontend, backend, database, runtime and hosting arrangement is the simplest that satisfies CORE.md? | [Stack and deployment](19-stack-and-deployment.md), `benchmarks/run_runtime_comparison.py` | R08, R10, R14, R15 | A |
 | R20 | Do the pieces work together on real shelf images and on video, and what breaks? | [Feasibility results](20-feasibility-results.md) | R14, R15, R16, R17, R19 | A |
 | R21 | What is the final implementation-ready recommendation, and are we ready to build? | [Final recommendation](21-final-recommendation.md) | R16–R20 | A |
+| R22 | With training data held constant, is YOLO or DETR the better retail detector, and can it ship? | [YOLO versus DETR](22-yolo-vs-detr.md), [pre-registered protocol](22-yolo-vs-detr-plan.md), `benchmarks/run_yolo_vs_detr.py`, `.github/workflows/yolo-vs-detr.yml` | R04, R13, R16, R20, R21 | A (B blocked: GPU) |
 
 R13–R15 were added during execution (revision 2.1): R00–R12 assumed a training route that did not exist, and the counting and slot contracts had no executable form to measure. They add no scope, only the means to test what was already approved.
 

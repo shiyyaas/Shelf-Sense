@@ -15,6 +15,8 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -61,11 +63,40 @@ def download(url: str, cache_dir: Path, timeout: int = 180) -> Path:
     dest = cache_dir / name
     if dest.exists() and dest.stat().st_size > 0:
         return dest
-    request = urllib.request.Request(url, headers={"User-Agent": "ShelfSenseResearch/1.0"})
-    with urllib.request.urlopen(request, timeout=timeout) as response, open(dest, "wb") as handle:
-        while chunk := response.read(1 << 20):
-            handle.write(chunk)
-    return dest
+    # A partial write must never be cached as a complete file: a truncated parquet
+    # then fails deep inside pyarrow with an unhelpful "magic bytes" error. Large
+    # shards also drop mid-transfer here, so resume with a Range request instead of
+    # restarting, and only publish the file once its length matches.
+    partial = dest.with_suffix(dest.suffix + ".part")
+    for attempt in range(1, 7):
+        have = partial.stat().st_size if partial.exists() else 0
+        headers = {"User-Agent": "ShelfSenseResearch/1.0"}
+        if have:
+            headers["Range"] = f"bytes={have}-"
+        request = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                mode = "ab" if have and response.status == 206 else "wb"
+                with open(partial, mode) as handle:
+                    while chunk := response.read(1 << 20):
+                        handle.write(chunk)
+                total = response.headers.get("Content-Range", "").rpartition("/")[2]
+                expected = int(total) if total.isdigit() else response.headers.get("Content-Length")
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == 6:
+                partial.unlink(missing_ok=True)
+                raise
+            time.sleep(min(2 ** attempt, 20))
+            continue
+        written = partial.stat().st_size
+        if expected is None or written == int(expected):
+            partial.replace(dest)
+            return dest
+        if attempt == 6:
+            partial.unlink(missing_ok=True)
+            raise RuntimeError(f"{url}: downloaded {written} of {expected} bytes after {attempt} attempts")
+        time.sleep(1)
+    raise RuntimeError(f"{url}: download failed")
 
 
 def _boxes_from_1000(raw: str | list, width: int, height: int) -> list[tuple[float, float, float, float]]:
@@ -135,23 +166,32 @@ def provenance(images: list[ShelfImage]) -> dict:
     }
 
 
-SKU110K_SHARD = (
-    "https://huggingface.co/datasets/benjamintli/sku110k/resolve/main/data/test-00000-of-00007.parquet"
-)
+SKU110K_SHARDS = {
+    "test": "https://huggingface.co/datasets/benjamintli/sku110k/resolve/main/data/test-00000-of-00007.parquet",
+    "validation": "https://huggingface.co/datasets/benjamintli/sku110k/resolve/main/data/validation-00000-of-00002.parquet",
+}
+SKU110K_SHARD = SKU110K_SHARDS["test"]
 SKU110K_LICENCE = "CC-BY-NC-2.0 (upstream SKU-110K: research use only)"
 SKU110K_ATTRIBUTION = "SKU-110K (Goldman et al., CVPR 2019), redistributed by benjamintli on the Hub"
 
 
-def load_sku110k(cache_dir: Path, limit: int | None = 40, min_boxes: int = 20) -> list[ShelfImage]:
-    """Load a fully annotated SKU-110K test shard.
+def load_sku110k(cache_dir: Path, limit: int | None = 40, min_boxes: int = 20,
+                 split: str = "test") -> list[ShelfImage]:
+    """Load a fully annotated SKU-110K shard.
 
     SKU-110K annotates every visible product, so this set supports precision and AP.
     The licence is non-commercial, so it may measure research models and may not be
     used for weights shipped to a retailer (decision D04).
+
+    `split="validation"` exists so that confidence thresholds and other operating
+    points can be chosen without touching the test images that results are reported on.
     """
     import pyarrow.parquet as pq
 
-    path = download(SKU110K_SHARD, cache_dir)
+    if split not in SKU110K_SHARDS:
+        raise ValueError(f"unknown SKU-110K split {split!r}; expected one of {sorted(SKU110K_SHARDS)}")
+    shard_url = SKU110K_SHARDS[split]
+    path = download(shard_url, cache_dir)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     table = pq.read_table(path)
     images: list[ShelfImage] = []
@@ -168,14 +208,15 @@ def load_sku110k(cache_dir: Path, limit: int | None = 40, min_boxes: int = 20) -
         image = Image.open(io.BytesIO(raw)).convert("RGB")
         boxes = [(float(x), float(y), float(x) + float(w), float(y) + float(h)) for x, y, w, h in boxes_raw]
         images.append(ShelfImage(
-            image_id=f"sku110k-{index:04d}",
+            image_id=f"sku110k-{split}-{index:04d}",
             image=np.asarray(image),
             boxes=boxes,
             source="real-public",
             licence=SKU110K_LICENCE,
             attribution=SKU110K_ATTRIBUTION,
-            source_url=SKU110K_SHARD,
-            extra={"pack_sha256": digest, "pack_url": SKU110K_SHARD, "full_annotation": True},
+            source_url=shard_url,
+            extra={"pack_sha256": digest, "pack_url": shard_url, "full_annotation": True,
+                   "split": split},
         ))
     if not images:
         raise RuntimeError("no usable rows found in the SKU-110K shard")

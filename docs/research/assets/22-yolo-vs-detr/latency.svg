@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="sans-serif" font-size="12">
+<rect width="720" height="340" fill="#ffffff"/>
+<text x="170" y="22" font-size="14" font-weight="bold">CPU latency per image, 4 threads, batch 1 (lower is better)</text>
+<text x="8" y="58" fill="#222">yolo11n</text>
+<rect x="170" y="40" width="3.5" height="15" fill="#2b6cb0" rx="2"/>
+<text x="179.5" y="51" fill="#333">107 ms</text>
+<rect x="170" y="58" width="6.7" height="15" fill="#90cdf4" rx="2"/>
+<text x="182.7" y="69" fill="#333">201 ms</text>
+<text x="8" y="106" fill="#222">yolo11s</text>
+<rect x="170" y="88" width="6.0" height="15" fill="#2b6cb0" rx="2"/>
+<text x="182.0" y="99" fill="#333">182 ms</text>
+<rect x="170" y="106" width="10.8" height="15" fill="#90cdf4" rx="2"/>
+<text x="186.8" y="117" fill="#333">327.1 ms</text>
+<text x="8" y="154" fill="#222">yolos</text>
+<rect x="170" y="136" width="10.1" height="15" fill="#2b6cb0" rx="2"/>
+<text x="186.1" y="147" fill="#333">303.2 ms</text>
+<rect x="170" y="154" width="19.0" height="15" fill="#90cdf4" rx="2"/>
+<text x="195.0" y="165" fill="#333">572.2 ms</text>
+<text x="8" y="202" fill="#222">detr</text>
+<rect x="170" y="184" width="45.2" height="15" fill="#2b6cb0" rx="2"/>
+<text x="221.2" y="195" fill="#333">1362.2 ms</text>
+<rect x="170" y="202" width="62.4" height="15" fill="#90cdf4" rx="2"/>
+<text x="238.4" y="213" fill="#333">1882.7 ms</text>
+<text x="8" y="250" fill="#222">dfine</text>
+<rect x="170" y="232" width="143.5" height="15" fill="#2b6cb0" rx="2"/>
+<text x="319.5" y="243" fill="#333">4329.4 ms</text>
+<rect x="170" y="250" width="520.0" height="15" fill="#90cdf4" rx="2"/>
+<text x="696.0" y="261" fill="#333">15684.8 ms</text>
+<text x="170" y="324" fill="#666">dark = p50, light = p95; values copied from results.json</text>
+</svg>
