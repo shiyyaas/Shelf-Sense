@@ -55,13 +55,15 @@ finds nothing.
 
 ### 5.2 Detector in-domain (SKU-110K held-out shard, non-commercial)
 
-Local 4-vCPU run, 12 images, 1,769 annotated products:
+Remote CI run 52516022213, 12 images, 1,769 annotated products. A separate local
+run reproduced every quality metric exactly:
 
-| Model | mAP50 | mAP50-95 | precision | recall | count ratio | p50 |
+| Model | mAP50 | mAP50-95 | precision | recall | count ratio | p50 (remote / local) |
 |---|---|---|---|---|---|---|
-| DETR-R50 SKU-110K | 0.880 | 0.485 | 0.581 | 0.920 | 1.58 | 1353 ms |
-| YOLOX-S COCO | 0.000 | 0.000 | 0.000 | 0.000 | 0.09 | 176 ms |
-| empty floor | 0.000 | 0.000 | 0.000 | 0.000 | 0.00 | 0 ms |
+| DETR-R50 SKU-110K | 0.880 | 0.485 | 0.581 | 0.920 | 1.58 | 817 / 1353 ms |
+| Grounding DINO tiny (zero-shot) | 0.000 | 0.000 | 0.000 | 0.000 | 0.09 | 4774 / — ms |
+| YOLOX-S COCO | 0.000 | 0.000 | 0.000 | 0.000 | 0.09 | 108 / 176 ms |
+| empty floor | 0.000 | 0.000 | 0.000 | 0.000 | 0.00 | 0 / 0 ms |
 
 The same weights that score 0.88 in-domain over-count 6.4× out of domain. That gap
 is the single most important number in this study: it says the model is good and the

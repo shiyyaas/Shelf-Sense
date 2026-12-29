@@ -83,21 +83,24 @@ was independently measured: DETR-R50 on SKU-110K.
 
 ### 5.2 Measured: in-domain it works, cross-store it does not
 
-Local 4-vCPU container run, 12 images from the held-out SKU-110K test shard
-(non-commercial, evaluation only). A matching remote run is dispatched through
-`pretrained-retail.yml` with `real_set=sku110k`; the numbers below are the local
-measurement and are labelled as such:
+Remote CI run 52516022213 (`pretrained-retail.yml`, `real_set=sku110k`), 4 vCPU,
+12 images from the held-out SKU-110K test shard (non-commercial, evaluation only).
+An independent local run on a different machine reproduced every quality metric
+exactly, so these are not a single-run artefact:
 
-| Metric | Value |
-|---|---|
-| mAP50 | 0.880 |
-| mAP50-95 | 0.485 |
-| precision @0.3 | 0.581 |
-| recall @0.3 | 0.920 |
-| detections per image | 233 |
-| annotated products per image | 147 |
-| count ratio (predicted / annotated) | 1.58 |
-| latency p50 | 1.35 s per 2448×3264 image |
+| Metric | Remote CI | Local container |
+|---|---|---|
+| mAP50 | 0.880 | 0.880 |
+| mAP50-95 | 0.485 | 0.485 |
+| precision @0.3 | 0.581 | 0.581 |
+| recall @0.3 | 0.920 | 0.920 |
+| detections per image | 233.4 | 233.4 |
+| annotated products per image | 147.4 | 147.4 |
+| count ratio (predicted / annotated) | 1.58 | 1.58 |
+| latency p50 | 0.82 s | 1.35 s |
+
+Latency differs by 1.65× between two machines of the same core count, which is the
+variability R14 already recorded. Quote the ratio, not the milliseconds.
 
 The same weights on a different retailer's shelves (CC-BY-4.0 Polish store pack,
 60 annotated products per image):
@@ -126,10 +129,11 @@ Grounding DINO tiny, prompted `product.`:
 
 | Setting | Result |
 |---|---|
-| threshold 0.3, SKU-110K image with 121 products | 1 detection |
-| threshold 0.15, same image | 58 detections |
+| threshold 0.3, 12 SKU-110K shelves with 147 products each | 13.3 detections per image, recall 0.000 |
+| threshold 0.3, single SKU-110K image with 121 products | 1 detection |
+| threshold 0.15, same single image | 58 detections |
 | threshold 0.15, 12 CC-BY-4.0 shelves | 3.7 detections per 60-product shelf, recall 0.00 |
-| latency | 7.4 s per image on 4 vCPU (about 7× the retail detector) |
+| latency | 4.8 s per image remote, 7.4 s local (about 6× the retail detector) |
 
 Zero-shot open-vocabulary detection does not survive dense, repetitive scenes, and
 it is the slowest option measured. Prompt engineering moved the count from 1 to 58
