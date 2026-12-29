@@ -28,13 +28,19 @@ Entry point for ShelfSense research and the research prototype. The protocol liv
 | [13 — Training infrastructure](13-training-infrastructure.md) | complete (workflow) | Kaggle is the free training backend; resume and experiment logging implemented; GPU run blocked on credentials. |
 | [14 — Measured benchmarks](14-benchmarks.md) | complete (CPU + synthetic) | 85 ms p50 at 640 px on 4 vCPU; COCO weights detect nothing on shelves; counting WAPE 0.047 with 0 false refusals. |
 | [15 — Prototype](15-prototype.md) | complete (harness) | Independent modules implementing the counting and slot contracts, 54 tests, overlay output. |
+| [16 — Pretrained retail models](16-pretrained-retail-models.md) | complete | The only licence-clean retail-trained detector scores mAP50 0.880 in-domain but over-counts 6.4× on another store, so fine-tune rather than ship it. |
+| [17 — Camera and video capture](17-camera-video-capture.md) | complete (rendered PoC) | Uploads and optional webcam now, RTSP/ONVIF later; merging tracks keeps a pan within 10% where summing frames inflates 1.6×–10.7×. |
+| [18 — Existing systems](18-existing-systems.md) | complete | Every complete product is closed or AGPL; the reusable surface is permissive components, not a system. |
+| [19 — Stack and deployment](19-stack-and-deployment.md) | complete | FastAPI, SQLite WAL, server-rendered UI, ONNX Runtime (OpenVINO 1.87× faster if wanted), one host, no GPU. |
+| [20 — Feasibility results](20-feasibility-results.md) | complete | Pipeline, video merge, runtimes and model integration all measured; store accuracy still blocked on store data. |
+| [21 — Final recommendation](21-final-recommendation.md) | complete | The ten decision questions answered, with the conditions that gate the build. |
 
 ## Registers and records
 
-- [decisions.md](decisions.md) — D01–D11 with owners, plus open questions Q01–Q06.
-- [risks.md](risks.md) — K01–K15 with triggers and owners.
+- [decisions.md](decisions.md) — D01–D18 with owners, plus open questions Q01–Q08.
+- [risks.md](risks.md) — K01–K20 with triggers and owners.
 - [blocked-work-packages.md](blocked-work-packages.md) — the missing input for every blocked or partial package.
-- [evidence.csv](evidence.csv) — 26 sources with six quality scores and a verified licence status.
+- [evidence.csv](evidence.csv) — 57 sources with six quality scores and a verified licence status.
 - [search-log.csv](search-log.csv) — every query, with counts and exclusion reasons.
 - [experiments.csv](experiments.csv) — every run, including blocked and completed ones.
 - [schemas/](schemas/README.md) — column definitions plus the dataset and planogram manifest schemas.

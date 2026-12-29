@@ -14,3 +14,11 @@ date,study,source,query,results_returned,screened,excluded,included,exclusion_re
 2026-12-29,R13,vendor pricing,lightning ai free tier gpu,1,1,0,1,,"E22; free tier is CPU-only, so out of scope"
 2026-12-29,R04,GitHub API,newer detector licences yolov12 d-fine deim,3,3,1,2,"DEIM licence reported as NOASSERTION, so terms are unclear","E24 AGPL-3.0, E25 Apache-2.0, E26 unclear"
 2026-12-29,R14,GitHub releases,yolox onnx pretrained weights,2,2,0,2,,"E23; sha256 pinned in CI, raw-head output verified by unit test"
+2026-12-29,R16,Hugging Face Hub model API,shelf,40,40,36,4,"robotics policies, LoRAs and unrelated checkpoints; no product-detection weights","foduucom shelf yolov8, the-ones-ai/shelfsense, retail gap models found here"
+2026-12-29,R16,Hugging Face Hub model API,sku110k / sku-110k,13,13,8,5,"no licence, unclear base model, or empty repositories",found the Apache-2.0 DETR and D-FINE SKU-110K checkpoints
+2026-12-29,R16,Hugging Face Hub model API,product detection / retail detection / planogram / empty shelf / out of stock / grocery,23,23,20,3,"unlicensed, undisclosed data, or not a detector",no model with a declared licence and declared data beyond the SKU-110K family
+2026-12-29,R16,Hugging Face Hub model API,grounding dino / owlv2 / yolo-world / florence-2,40,40,36,4,"mirrors, quantised copies and fine-tunes of the same four base models",the four bases were recorded; Grounding DINO was benchmarked
+2026-12-29,R16,Hugging Face Hub dataset API,sku110k / retail shelf,12,12,8,4,"images without annotations, or non-commercial terms",found the CC-BY-4.0 ShelfWise pack and the DattoResearch sample pack
+2026-12-29,R17,standards and library documentation,ONVIF / RTSP RFC / OpenCV VideoCapture / FFmpeg protocols / MDN MediaRecorder,5,5,0,5,,GStreamer documentation could not be retrieved and is therefore not cited
+2026-12-29,R18,vendor sites and GitHub licence API,retail shelf monitoring vendors and permissive components,12,12,3,9,two vendor pages unreachable; one component licence unclear,component licences read from the GitHub API rather than from memory
+2026-12-29,R19,framework documentation,FastAPI / Flask / Django / SQLite WAL / PostgreSQL / ONNX Runtime / OpenVINO,7,7,0,7,,runtime performance measured locally rather than quoted
