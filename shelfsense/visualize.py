@@ -22,7 +22,9 @@ def render_overlay(image, observation: dict, out_path: str | Path) -> Path:
     width, height = canvas.size
 
     for detection in observation.get("detections", []):
-        x1, y1, x2, y2 = detection["box"]
+        x1, y1, x2, y2 = (float(v) for v in detection["box"])
+        x1, x2 = sorted((max(0.0, min(x1, width - 1)), max(0.0, min(x2, width - 1))))
+        y1, y2 = sorted((max(0.0, min(y1, height - 1)), max(0.0, min(y2, height - 1))))
         draw.rectangle([x1, y1, x2, y2], outline=(0, 0, 0), width=1)
 
     for slot_id, result in observation.get("slots", {}).items():

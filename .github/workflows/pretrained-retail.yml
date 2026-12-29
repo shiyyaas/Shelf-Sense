@@ -1,0 +1,84 @@
+name: pretrained-retail
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "shelfsense/data/public_shelf.py"
+      - "shelfsense/infer/detr_hf.py"
+      - "shelfsense/infer/grounding_dino.py"
+      - "benchmarks/run_pretrained_retail.py"
+      - "requirements-research.txt"
+      - ".github/workflows/pretrained-retail.yml"
+  pull_request:
+    paths:
+      - "shelfsense/**"
+      - "benchmarks/run_pretrained_retail.py"
+  workflow_dispatch:
+    inputs:
+      real_set:
+        description: "datto (CC-BY-4.0, partial annotation) or sku110k (non-commercial, fully annotated)"
+        default: datto
+        type: choice
+        options: [datto, sku110k]
+      limit:
+        description: "images per real set"
+        default: "12"
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: Pretrained retail model benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install base and research dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-research.txt
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Fetch YOLOX weights
+        run: |
+          set -euo pipefail
+          mkdir -p .cache
+          curl -sSL --retry 3 -o .cache/yolox_s.onnx \
+            https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx
+          echo "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063  .cache/yolox_s.onnx" | sha256sum -c -
+
+      - name: Run benchmark
+        env:
+          REAL_SET: ${{ github.event.inputs.real_set || 'datto' }}
+          LIMIT: ${{ github.event.inputs.limit || '12' }}
+        run: |
+          python3 benchmarks/run_pretrained_retail.py \
+            --real-set "$REAL_SET" --limit "$LIMIT" --synthetic 6 \
+            --models detr,grounding,yolox,empty --render \
+            --out artifacts/pretrained-retail
+
+      - name: Publish summary to the job page
+        if: always()
+        run: |
+          if [ -f artifacts/pretrained-retail/summary.md ]; then
+            cat artifacts/pretrained-retail/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "benchmark produced no summary" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload results and overlays
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pretrained-retail-results
+          path: artifacts/pretrained-retail
+          if-no-files-found: warn
+          retention-days: 30
