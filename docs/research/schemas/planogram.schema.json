@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shelf-sense.local/schemas/planogram.schema.json",
+  "title": "ShelfSense planogram manifest",
+  "description": "Expected shelf layout used as the reference for empty-slot and misplaced-product scoring. Slot truth comes from this file or from human slot annotation, never from detector-derived gaps.",
+  "type": "object",
+  "required": ["planogram_id", "store_id", "bay_id", "valid_from", "rows"],
+  "additionalProperties": false,
+  "properties": {
+    "planogram_id": {"type": "string", "minLength": 1},
+    "store_id": {"type": "string", "minLength": 1},
+    "bay_id": {"type": "string", "minLength": 1},
+    "valid_from": {"type": "string", "format": "date"},
+    "valid_to": {"type": "string", "format": "date"},
+    "notes": {"type": "string"},
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["row_id", "slots"],
+        "additionalProperties": false,
+        "properties": {
+          "row_id": {"type": "string", "minLength": 1},
+          "y_band": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "slots": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["slot_id", "expected_sku", "capacity_facings", "polygon"],
+              "additionalProperties": false,
+              "properties": {
+                "slot_id": {"type": "string", "minLength": 1},
+                "expected_sku": {"type": "string", "minLength": 1},
+                "capacity_facings": {"type": "integer", "minimum": 1},
+                "polygon": {
+                  "type": "array",
+                  "minItems": 3,
+                  "items": {
+                    "type": "array",
+                    "items": {"type": "number", "minimum": 0, "maximum": 1},
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

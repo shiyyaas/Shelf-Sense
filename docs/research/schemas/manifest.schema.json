@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shelf-sense.local/schemas/manifest.schema.json",
+  "title": "ShelfSense dataset manifest",
+  "description": "Metadata committed alongside a dataset; images themselves are not committed unless approved and non-identifiable.",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "origin",
+    "version",
+    "license",
+    "commercial_use",
+    "classes",
+    "images",
+    "splits",
+    "annotation_format",
+    "sharing"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dataset_id": {"type": "string", "minLength": 1},
+    "origin": {"type": "string", "enum": ["public", "store", "synthetic"]},
+    "source_url": {"type": "string", "format": "uri"},
+    "version": {"type": "string", "minLength": 1},
+    "license": {"type": "string", "minLength": 1},
+    "commercial_use": {"type": "boolean"},
+    "classes": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "class_count": {"type": "integer", "minimum": 1},
+    "images": {"type": "integer", "minimum": 0},
+    "splits": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0},
+      "minProperties": 1
+    },
+    "annotation_format": {"type": "string", "minLength": 1},
+    "checksums": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "capture_conditions": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "sharing": {"type": "string", "minLength": 1}
+  }
+}

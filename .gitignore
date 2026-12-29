@@ -1,0 +1,4 @@
+# Agent working state, not repository content
+.openhands/
+__pycache__/
+*.pyc

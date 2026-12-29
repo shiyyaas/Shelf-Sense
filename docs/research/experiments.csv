@@ -1,0 +1,2 @@
+experiment_id,study,question,status,dataset,dataset_version,split,model,model_version,environment,hardware,seed,config_summary,metrics,primary_result,result_units,artifacts,limitations,date
+X00-PENDING,R04,Does a licence-clean Apache-2.0 detector match an AGPL detector on dense shelf images?,blocked,SKU-110K,not downloaded,official test (8219/588/2936),not selected,not selected,not pinned,no GPU runner approved (D03),not set,not set,none,none,none,none,Blocked on D03; see decisions.md,2026-12-29

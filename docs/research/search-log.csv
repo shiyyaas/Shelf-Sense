@@ -1,0 +1,11 @@
+date,study,source,query,results_returned,screened,excluded,included,exclusion_reasons,notes
+2026-12-29,R01,GitHub API search,retail shelf detection,195,6,0,6,,First page sorted by stars
+2026-12-29,R01,GitHub API search,planogram compliance,553,6,5,1,"unrelated automation, chatbot and skill-registry projects",Query too broad; needs code-search syntax in a second round
+2026-12-29,R01,GitHub API search,shelf gap detection,24,6,5,1,duplicate forks; no licence,Two repositories are forks of one student project
+2026-12-29,R01,GitHub API search,on-shelf availability,19,6,4,2,commercial dashboards without code; no licence,"Includes one Databricks accelerator, kept as excluded evidence"
+2026-12-29,R03,GitHub API,SKU-110K official repository,1,1,0,1,,Dataset README read in full
+2026-12-29,R03,project page,RPC dataset,1,1,0,1,,Licence published on the page
+2026-12-29,R03,project page,Products-10K,1,1,0,1,,Licence not stated on the page; recorded as unclear
+2026-12-29,R04,GitHub API,detector framework licence check,10,10,0,10,,Licence field read from repository metadata
+2026-12-29,R04,arXiv,1904.00853,1,1,0,1,,Title and authors verified
+2026-12-29,R00,GitHub docs,GitHub-hosted runner GPU availability,1,1,0,1,,Used to state the training constraint precisely

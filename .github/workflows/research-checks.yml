@@ -1,0 +1,43 @@
+name: research-checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/research/**'
+      - 'scripts/check_research_docs.py'
+      - '.github/workflows/research-checks.yml'
+  pull_request:
+    paths:
+      - 'docs/research/**'
+      - 'scripts/check_research_docs.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate research artifacts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check research artifacts
+        run: python3 scripts/check_research_docs.py
+
+      - name: Check schemas are valid JSON Schema documents
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          for path in sorted(pathlib.Path('docs/research/schemas').glob('*.schema.json')):
+              data = json.loads(path.read_text())
+              assert data.get('$schema', '').startswith('https://json-schema.org/'), path
+              assert 'properties' in data, path
+              print(f'ok {path}')
+          PY
