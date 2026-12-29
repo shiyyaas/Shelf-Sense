@@ -34,7 +34,7 @@ Entry point for ShelfSense research and the research prototype. The protocol liv
 | [19 — Stack and deployment](19-stack-and-deployment.md) | complete | FastAPI, SQLite WAL, server-rendered UI, ONNX Runtime (OpenVINO 1.87× faster if wanted), one host, no GPU. |
 | [20 — Feasibility results](20-feasibility-results.md) | complete | Pipeline, video merge, runtimes and model integration all measured; store accuracy still blocked on store data. |
 | [21 — Final recommendation](21-final-recommendation.md) | complete | The ten decision questions answered, with the conditions that gate the build. |
-| [22 — YOLO versus DETR](22-yolo-vs-detr-plan.md) | planned | Fair retail-trained checkpoint comparison, matched adaptation, SKU identity and CPU deployment tests; YOLO remains primary pending evidence. |
+| [22 — YOLO versus DETR](22-yolo-vs-detr.md) | complete (Track B blocked: GPU) | Five SKU-110K fine-tunes compared under one protocol with thresholds chosen on validation and reported on a disjoint test shard. YOLO11s beats DETR-R50 on F1, counting, duplicates, speed and memory; DETR leads only on tiny-product recall. Every retail-trained checkpoint is non-commercially derived, so none may ship. [Protocol](22-yolo-vs-detr-plan.md). |
 
 ## Registers and records
 

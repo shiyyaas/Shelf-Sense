@@ -3,3 +3,5 @@
 torch>=2.2
 transformers>=4.40
 pyarrow>=15.0
+onnx>=1.16
+torchvision>=0.17

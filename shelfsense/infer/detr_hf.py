@@ -42,6 +42,9 @@ class DetrSku110kDetector:
         except OSError:
             self.processor = DetrImageProcessor.from_pretrained(processor_id or PROCESSOR_FALLBACK)
         self.model = DetrForObjectDetection.from_pretrained(model_id).eval()
+        size = getattr(self.processor, "size", {}) or {}
+        self.input_size = {k: v for k, v in dict(size).items() if v is not None} or "native"
+        self.max_detections = int(getattr(self.model.config, "num_queries", 300))
 
     def predict(self, image: np.ndarray) -> list[Detection]:
         from PIL import Image

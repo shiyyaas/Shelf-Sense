@@ -1,0 +1,98 @@
+name: yolo-vs-detr
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "shelfsense/infer/yolo_ultra_onnx.py"
+      - "shelfsense/infer/hf_object_detection.py"
+      - "shelfsense/evaluation/audit.py"
+      - "shelfsense/data/public_shelf.py"
+      - "benchmarks/run_yolo_vs_detr.py"
+      - "requirements-research.txt"
+      - ".github/workflows/yolo-vs-detr.yml"
+  pull_request:
+    paths:
+      - "shelfsense/**"
+      - "benchmarks/run_yolo_vs_detr.py"
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "comma-separated models"
+        default: "yolo11n,yolo11s,detr,yolos,dfine"
+      val_limit:
+        description: "validation images used to choose the threshold"
+        default: "8"
+      test_limit:
+        description: "test images used for reporting"
+        default: "12"
+
+permissions:
+  contents: read
+
+jobs:
+  comparison:
+    name: Fair YOLO versus DETR comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-research.txt
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Fetch retail YOLO11 checkpoints and verify checksums
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/yolo
+          base=https://huggingface.co/chistopat/sku110k-yolo11-object-detector/resolve/main/weights
+          for f in sku110k-yolo11-n640.onnx sku110k-yolo11-s640.onnx; do
+            curl -sSL --retry 5 --retry-delay 3 -o ".cache/yolo/$f" "$base/$f"
+          done
+          cd .cache/yolo
+          echo "5810269bf9687ca93b0d4e1bc91cb83ac4311cd48d91c4f6091777721ba083c5  sku110k-yolo11-n640.onnx" | sha256sum -c -
+          echo "e8bc019d4241cf9486c4b6aaf50d51b652b3a0d641fce1189fbba12136794cd1  sku110k-yolo11-s640.onnx" | sha256sum -c -
+
+      - name: Audit annotation completeness before scoring
+        env:
+          VAL_LIMIT: ${{ github.event.inputs.val_limit || '8' }}
+          TEST_LIMIT: ${{ github.event.inputs.test_limit || '12' }}
+        run: |
+          python3 benchmarks/run_yolo_vs_detr.py --annotation-audit \
+            --val-limit "$VAL_LIMIT" --test-limit "$TEST_LIMIT" \
+            --out artifacts/yolo-vs-detr
+
+      - name: Run the comparison
+        env:
+          MODELS: ${{ github.event.inputs.models || 'yolo11n,yolo11s,detr,yolos,dfine' }}
+          VAL_LIMIT: ${{ github.event.inputs.val_limit || '8' }}
+          TEST_LIMIT: ${{ github.event.inputs.test_limit || '12' }}
+        run: |
+          python3 benchmarks/run_yolo_vs_detr.py \
+            --models "$MODELS" --val-limit "$VAL_LIMIT" --test-limit "$TEST_LIMIT" \
+            --out artifacts/yolo-vs-detr
+
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f artifacts/yolo-vs-detr/summary.md ]; then
+            cat artifacts/yolo-vs-detr/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "comparison produced no summary" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload results and overlays
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yolo-vs-detr
+          path: artifacts/yolo-vs-detr/
+          if-no-files-found: warn

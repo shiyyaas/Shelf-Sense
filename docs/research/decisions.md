@@ -138,12 +138,36 @@ Status values: `accepted`, `rejected`, `superseded`, `open`, `blocked`.
 - **Consequence:** moving between laptop, VPS and store server is a copy and a restart.
 
 ### D18 — Fine-tune a retail-trained Apache-2.0 detector; do not ship a foreign model
-- **Status:** accepted
+- **Status:** accepted; the model choice is superseded by D19, the fine-tuning decision stands
 - **Owner:** repository owner
 - **Date:** 2026-12-29
 - **Evidence:** [16-pretrained-retail-models.md](16-pretrained-retail-models.md) §5.2–§5.4; [20-feasibility-results.md](20-feasibility-results.md) §5.1–§5.2; X04, X06.
 - **Why:** the only licence-clean retail-trained detector scores mAP50 0.880 in-domain but returns 6.4× too many boxes on another retailer's shelves; zero-shot recall was 0.00–0.03; COCO weights detect nothing. So the weights are not transferable and no-training is not an option, while in-domain accuracy shows training from scratch is unnecessary.
 - **Consequence:** the baseline model is `is36e/detr-resnet-50-sku110k`, with `benjamintli/dfine-xl_sku110k` as the second candidate. Fine-tuning data comes from the owner's shelves or, failing that, the CC-BY-4.0 SKUs-on-shelves pack. No accuracy claim may be made for a retailer until the fine-tuned model is measured.
+
+### D19 — YOLO11 is the primary detector family; DETR is not adopted
+- **Status:** accepted
+- **Owner:** repository owner
+- **Date:** 2026-12-29
+- **Evidence:** [22-yolo-vs-detr.md](22-yolo-vs-detr.md) §5.2–§5.6, §5.8; X09, X10, X11.
+- **Why:** with training data held constant (all five checkpoints are SKU-110K fine-tunes, one evaluator, thresholds chosen on validation and reported on a disjoint test shard), YOLO11s beats DETR-R50 on F1 (0.904 vs 0.788), mAP50-95 (0.569 vs 0.481), precision (0.909 vs 0.695), counting MAE (7.4 vs 48.3 products per image) and duplicate rate (0.000 vs 0.100), at 7.5× lower latency (182 vs 1362 ms) and 6.5× less memory (111 vs 717 MB). DETR leads only on tiny-product recall (0.333 vs 0.292). On a different retailer YOLO11 also transfers better (recall 0.923 vs 0.836) and its own boxes never overlap each other, which is the evidence that the earlier 6.4× ratio was annotation gaps and not over-counting.
+- **Consequence:** YOLO11s is the accuracy reference and YOLO11n the camera-rate reference. This replaces the DETR baseline named in D18. CORE.md is unchanged. DETR remains a documented comparator only.
+
+### D20 — No retail-trained checkpoint may ship; fine-tuning on CC-BY-4.0 data is the only clean path
+- **Status:** accepted
+- **Owner:** repository owner
+- **Date:** 2026-12-29
+- **Evidence:** [22-yolo-vs-detr.md](22-yolo-vs-detr.md) §3.1, §5.7; E58–E62.
+- **Why:** every downloadable retail-trained checkpoint is fine-tuned on SKU-110K, which is licensed for research only. A permissive tag on the weights cannot grant rights over the data-derived weights. The AGPL-licensed candidates additionally bind any distributed product to AGPL. So accuracy is no longer the binding constraint on shipping; licensing is.
+- **Consequence:** shipping requires fine-tuning YOLO11 on the CC-BY-4.0 pack or on owner data. Until then every detector result is a research result and must be labelled as such. No retail-trained checkpoint may be described as production-ready.
+
+### D21 — Visible counting may be promised; SKU identity may not
+- **Status:** accepted
+- **Owner:** repository owner
+- **Date:** 2026-12-29
+- **Evidence:** [22-yolo-vs-detr.md](22-yolo-vs-detr.md) §5.7; E58, E62.
+- **Why:** all five available checkpoints are single-class, so none can name a product, and no public image-based multi-class SKU classifier exists. The best public labels for training one are 34.5% non-identities (`unknown_product`, `unreadable`) with inconsistent granularity between brand and SKU.
+- **Consequence:** the dashboard may show counts, density and shelf-state flags. It must not show per-SKU recognition, facings-per-SKU or planogram compliance until a classifier trained on the owner's catalogue is measured.
 
 ## Open questions
 
